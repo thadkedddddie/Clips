@@ -1,0 +1,17 @@
+hook :: Get in the boat... or become a *mutineer*. You have one minute.
+ship :: April 1789. You're a sailor on *HMS Bounty*, in the middle of the Pacific. >> April, seventeen eighty nine. You're a sailor on H M S Bounty, in the middle of the Pacific.
+tahiti :: You just spent *five months* in Tahiti. Sun, beaches, freedom.
+bligh :: Now you're back under Captain *Bligh*. And he screams at everyone.
+night :: Before dawn, you wake up to *shouting*.
+mutiny :: Fletcher Christian's men drag the captain on deck in his *nightshirt*.
+mutiny2 :: *MUTINY.* >> Mutiny!
+launch :: They lower a tiny boat. Just *23 feet* long. >> They lower a tiny boat. Just twenty three feet long.
+launch :: Bligh's loyal men go in. A compass. *Five days* of food.
+map :: The nearest safe port is over *3,500 miles* away. >> The nearest safe port is over three thousand five hundred miles away.
+paradise :: Or you stay. Keep the ship. Go back to *paradise*.
+noose :: But the Royal Navy *hangs* mutineers.
+decide :: The little boat is already sitting low in the water. Decide. *Now.*
+choiceA :: *A:* Climb into the boat with *Bligh*. >> A. Climb into the boat with Bligh.
+choiceB :: *B:* Stay on the *Bounty*. >> B. Stay on the Bounty.
+vote :: Comment *A* or *B*. Would you have made it? >> Comment A, or B. Would you have made it?
+follow :: Follow for daily history stories.

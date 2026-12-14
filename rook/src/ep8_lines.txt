@@ -1,0 +1,24 @@
+hook :: You're *14*. Trapped *two miles* inside a flooded mountain. >> You're fourteen. Trapped two miles inside a flooded mountain.
+hook2 :: And you *can't swim.*
+field :: June 2018. Your soccer team, the *Wild Boars*, just finished practice. >> June, twenty eighteen. Your soccer team, the Wild Boars, just finished practice.
+mouth :: Twelve boys and your coach ride bikes to a *cave*.
+mouth :: It's supposed to be a quick *one-hour* adventure.
+rain :: But deep inside... the *monsoon* hits early.
+flood :: Water rushes in behind you. The way out is *GONE.* >> Water rushes in behind you. The way out is gone!
+ledge :: You climb onto a muddy ledge, *deep* in the dark.
+ledge :: No food. You lick water off the *cave walls*.
+days :: One day. Five days. *Nine days.*
+light :: Then... a *light* in the water.
+diver :: bm_george|*"How many of you?"* >> How many of you?
+diver :: You answer: *"Thirteen."* >> You answer. Thirteen.
+diver :: bm_george|*"Thirteen? Brilliant."* >> Thirteen? Brilliant.
+found :: You're *found*. But you are *NOT* safe. >> You're found. But you are not safe.
+tunnel :: The only way out is *underwater*. Hours of diving through black tunnels.
+squeeze :: Some gaps are so tight, you have to *squeeze* through.
+memorial :: A former Navy SEAL *dies* bringing air tanks in. Even the experts aren't safe.
+o2 :: The air in your chamber is *running out*. And more rain is coming.
+choice :: So you get *two choices*.
+choiceA :: *A:* Dive out now, through miles of flooded tunnels, with a stranger. >> A. Dive out now, through miles of flooded tunnels, with a stranger.
+choiceB :: *B:* Stay on the ledge, and wait *months* for the water to drain. >> B. Stay on the ledge, and wait months for the water to drain.
+vote :: Comment *A* or *B*. Would you have made it? >> Comment A, or B. Would you have made it?
+follow :: Follow for daily history stories.

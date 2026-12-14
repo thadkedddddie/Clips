@@ -1,0 +1,15 @@
+hook :: Both engines just *died*. And you're over *New York City*.
+cockpit :: January 2009. You're the captain of a jet with *155 people* on board. >> January, two thousand nine. You're the captain of a jet with a hundred and fifty five people on board.
+takeoff :: It's *20 degrees* out. A routine flight to Charlotte. >> It's twenty degrees out. A routine flight to Charlotte.
+geese :: Ninety seconds after takeoff... the windshield fills with *birds*.
+thud :: *THUD. THUD. THUD.* >> Thud! Thud! Thud!
+engines :: Both engines... go *silent*.
+glide :: You're under *3,000 feet*. No power. Gliding over the biggest city in America. >> You're under three thousand feet. No power. Gliding over the biggest city in America.
+atc :: bm_george|*"Cactus 1549, want to try for runway one-three?"* >> Cactus fifteen forty nine, want to try for runway one three?
+map :: LaGuardia is behind you. But if you come up *short*... you hit the city.
+river :: Below you is the *Hudson River*. Freezing water. Jets almost never land on water in one piece.
+clock :: You have about *three minutes* to decide.
+choiceA :: *A:* Turn back and try for the *runway*. >> A. Turn back and try for the runway.
+choiceB :: *B:* Put a jet full of people... into the *river*. >> B. Put a jet full of people... into the river.
+vote :: Comment *A* or *B*. Would you have made it? >> Comment A, or B. Would you have made it?
+follow :: Follow for daily history stories.
