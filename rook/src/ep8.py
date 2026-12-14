@@ -201,9 +201,9 @@ def draw(ctx, sc, lt, t, sub, dur, line):
         ctx.restore()
         if sub == 1:
             kk = clamp((lt - (line['start'] - (t - lt))) / 0.4)
-            ctx.save(); ctx.translate(820, 980); ctx.rotate(-0.12); ctx.scale(back(kk), back(kk))
-            rrect(ctx, -150, -70, 300, 140, 30); fill_stroke(ctx, (1, 1, 1), 7)
-            big_text(ctx, '1 HOUR', 8, 66, 1.0, color=(26, 22, 20)); ctx.restore()
+            ctx.save(); ctx.translate(780, 800); ctx.rotate(-0.12); ctx.scale(back(kk), back(kk))
+            rrect(ctx, -150, -70, 300, 140, 30); fill_stroke(ctx, ORANGE, 7)
+            ctx.translate(-W / 2, 0); big_text(ctx, '1 HOUR', 8, 70, 1.0); ctx.restore()
     elif sc == 'rain':
         sx, sy = shake(t, 5 if lt > 0.5 else 0)
         ctx.save(); cam(ctx, 1.0 + 0.04 * k, 540, 960, sx, sy)
@@ -419,9 +419,9 @@ if __name__ == '__main__':
         sc = scenes_from_lines(L)
         ts = [s['start'] + min(1.2, (s['end'] - s['start']) * 0.6) for s in sc]
         if len(sys.argv) > 2: ts = [float(x) for x in sys.argv[2].split(',')]
-        stills, total, _ = render('ep8', 8, draw, LABELS, None, no_caption=NOCAP, t_only=ts)
+        stills, total, _ = render('ep8', 11, draw, LABELS, None, no_caption=NOCAP, t_only=ts)
         contact(stills, 'ep8/sheet.png', cols=6, w=180)
         print('total', total, len(ts))
     else:
-        _, total, _ = render('ep8', 8, draw, LABELS, 'ep8/video.mp4', no_caption=NOCAP)
+        _, total, _ = render('ep8', 11, draw, LABELS, 'ep8/video.mp4', no_caption=NOCAP)
         print('rendered', total)

@@ -244,7 +244,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'stills':
         sc = scenes_from_lines(L)
         ts = [s['start'] + min(1.2, (s['end'] - s['start']) * 0.6) for s in sc]
-        st, total, _ = render('ep10', 10, draw, LABELS, None, no_caption=NOCAP, t_only=ts)
+        st, total, _ = render('ep10', 13, draw, LABELS, None, no_caption=NOCAP, t_only=ts)
         contact(st, 'ep10/sheet.png', cols=6, w=180); print(total)
     else:
-        render('ep10', 10, draw, LABELS, 'ep10/video.mp4', no_caption=NOCAP); print('done')
+        render('ep10', 13, draw, LABELS, 'ep10/video.mp4', no_caption=NOCAP); print('done')
