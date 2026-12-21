@@ -1,0 +1,25 @@
+hook :: In 1876, it rained *raw meat* on a Kentucky farm. >> In eighteen seventy six, it rained raw meat on a Kentucky farm.
+hook2 :: And people *ate it*. >> And people ate it.
+soap :: March 3rd. You're helping Mrs. Crouch make *soap*. >> March third. You're helping Mrs. Crouch make soap.
+soap :: The sky is *perfectly clear*.
+splat :: Then... *SPLAT.* >> Then. Splat!
+fall :: Her grandson yells, *"Grandma, it's snowing!"* >> Her grandson yells, Grandma, it's snowing!
+cat :: It's not snow. It's *flesh*. Some pieces as long as your hand.
+cat :: The cat's already eating it. So are the *hogs*.
+crowd :: The neighbors show up. And somebody has a *terrible* idea.
+taste :: They *taste* it.
+taste :: A butcher chews a piece and spits it out. *Mutton*, maybe.
+taste :: A trapper swears it's *bear*.
+taste :: The family *dog* ate some too. And it got *sick*.
+news :: Within a week, it's in the *New York Times*.
+lab :: Scientists guess dried *frog spawn*. Or weird jelly *slime*.
+lab :: Then one chemist backs the *worst* answer of all.
+vulture :: *Vultures.* >> Vultures.
+vulture :: When one throws up, the rest *join in*.
+flock :: A whole flock, too high to see, *right over the farm*.
+jar :: One piece is still in a *jar* in Kentucky. >> One piece is still in a jar, in Kentucky.
+jar :: They even tested its DNA. *No answer.* >> They even tested its D N A. No answer.
+choiceA :: So, a chunk lands at your feet. *A:* take a bite. >> So, a chunk lands at your feet. A. Take a bite.
+choiceB :: *B:* run inside. >> Or B. Run inside.
+vote :: Comment *A* or *B*. >> Comment A, or B. Be honest.
+follow :: Follow for daily history stories.
