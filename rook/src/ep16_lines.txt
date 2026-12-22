@@ -1,0 +1,18 @@
+hook :: The first guy to finish this *Olympic race*... took a *car*.
+start :: August 1904. *St. Louis*. 32 runners line up for the Olympic marathon. You're *one of them*. >> August, nineteen oh four. Saint Louis. Thirty two runners line up for the Olympic marathon. You're one of them.
+road :: It's *blazing hot*. The roads are pure dust. And there's barely any *water*.
+cramp :: Nine miles in... your legs *lock up*.
+car :: Then a *car* pulls up. With an *empty seat*.
+choiceA :: *A:* Get in the *car*. >> A. Get in the car.
+choiceB :: *B:* Keep *running*. >> B. Keep running.
+vote :: Comment *A* or *B*. >> Comment A, or B.
+ride :: The real guy, *Fred Lorz*, got in. He rode about *11 miles*, waving at the other runners. >> The real guy, Fred Lorz, got in. He rode about eleven miles, waving at the other runners.
+broke :: Then the car *broke down*. So he jogged the rest... and came in *first*.
+crowd :: The crowd went *nuts*. He almost got the gold... until he got *caught*.
+hicks :: The real winner, *Thomas Hicks*? His trainers fed him *rat poison* and *brandy* to keep him moving. >> The real winner, Thomas Hicks? His trainers fed him rat poison, and brandy, to keep him moving.
+halluc :: He was *seeing things* by the finish line.
+apples :: And a Cuban mailman ate some *bad apples*, took a *nap*...
+fourth :: ...and *still* came in *fourth*. >> and still, came in fourth.
+stat :: 32 started. Only *14* finished. >> Thirty two started. Only fourteen finished.
+boston :: And Fred? The next year, he won the *Boston Marathon*. On *foot*.
+follow :: Follow for daily history stories.
