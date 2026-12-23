@@ -1,0 +1,162 @@
+import numpy as np,json,soundfile as sf,sys
+from scipy.signal import butter,sosfilt,resample_poly
+e=sys.argv[1];T=json.load(open(e+'/timing.json'));L={l['id']:l for l in T['lines']};S=48000;n=int(T['dur']*S)+S//10
+rng=np.random.default_rng(3);vo,_=sf.read(e+'/vo.wav');vo=resample_poly(vo,2,1);vo=np.pad(vo,(0,max(0,n-len(vo))))[:n]
+fx=np.zeros(n);mu=np.zeros(n)
+def add(b,x,t,g=1):
+    i=int(t*S)
+    if i<0:x=x[-i:];i=0
+    x=x[:max(0,len(b)-i)];b[i:i+len(x)]+=x*g
+def tt(d):return np.arange(int(d*S))/S
+def flt(x,k,f):return sosfilt(butter(2,f,k,fs=S,output='sos'),x)
+def nz(d):return rng.normal(size=int(d*S))
+def pop(f=500):t=tt(.09);return np.sin(2*np.pi*(f*t+f*6*t*t))*np.exp(-t*38)
+def ding():t=tt(.7);return sum(np.sin(2*np.pi*f*t)*np.exp(-t*7)for f in(1318,1975,2637))/3
+def bad():t=tt(.5);return np.tanh(3*np.sin(2*np.pi*(190*t-120*t*t)))*np.exp(-t*6)*.6
+def who():t=tt(.32);return flt(nz(.32),'band',[500,3500])*np.sin(np.pi*t/.32)**2
+def boom():t=tt(1.1);return np.sin(2*np.pi*(48*t+6*(1-np.exp(-t*18))))*np.exp(-t*3.6)
+def scr():t=tt(.45);return flt(nz(.45),'band',[700,5000])*(np.abs(np.sin(2*np.pi*(9*t-8*t*t))))*np.exp(-t*3)
+def trom():
+    o=[]
+    for f,d in((233,.28),(220,.28),(208,.28),(196,.8)):
+        t=tt(d);o.append(np.tanh(2*np.sin(2*np.pi*f*t))*np.minimum(1,t/.02)*np.exp(-t*2)*.5)
+    return np.concatenate(o)
+def shim():t=tt(1);return sum(np.sin(2*np.pi*f*t)*np.exp(-(t-i*.07)*6)*(t>i*.07)for i,f in enumerate((1047,1319,1568,2093,2637)))/4
+def crowd(d):
+    t=tt(d);x=sum(flt(nz(d),'band',[a,b])*(1+.5*np.sin(2*np.pi*r*t+r)) for a,b,r in((350,900,2.1),(800,1700,3.3),(1700,2900,4.7)));return x*np.minimum(1,np.minimum(t/.12,(d-t)/.4))*.5
+def clap(d):
+    y=np.zeros(int(d*S))
+    for _ in range(int(d*120)):
+        t=tt(.02);add(y,flt(nz(.02),'band',[900+rng.random()*900,4200])*np.exp(-t*240),rng.random()*d,.4+rng.random()*.5)
+    return y*np.minimum(1,np.minimum(tt(d)/.15,(d-tt(d))/.5))
+def thud():t=tt(.16);return (np.sin(2*np.pi*150*t)+.5*np.sin(2*np.pi*310*t))*np.exp(-t*32)
+def glass(k=6):
+    y=flt(nz(.5),'high',2500)*np.exp(-tt(.5)*14)*.6;y=np.pad(y,(0,int(.7*S)))
+    for i in range(k*3):
+        t=tt(.18);f=2200+rng.random()*4200;add(y,np.sin(2*np.pi*f*t)*np.exp(-t*28),rng.random()*.7,.3*rng.random())
+    return y
+def wind(d):t=tt(d);return flt(nz(d),'band',[180,650])*(.6+.4*np.sin(2*np.pi*.17*t))*np.minimum(1,np.minimum(t/.5,(d-t)/.5))
+def splash():t=tt(.6);return flt(nz(.6),'band',[400,2600])*np.sin(np.pi*t/.6)**2
+def ring(d=.95):t=tt(d);return (np.sin(2*np.pi*1180*t)+.7*np.sin(2*np.pi*1480*t)+.3*np.sin(2*np.pi*2900*t))*(.55+.45*np.sign(np.sin(2*np.pi*22*t)))*np.minimum(1,(d-t)/.12)*np.minimum(1,t/.004)*.5
+def snare():t=tt(.12);return flt(nz(.12),'band',[1200,7000])*np.exp(-t*34)+.4*np.sin(2*np.pi*190*t)*np.exp(-t*40)
+def rolls(d):
+    y=np.zeros(int((d+.2)*S));t=0
+    while t<d:add(y,snare(),t,.35+.5*t/d);t+=.055
+    return y
+def alarm(d):t=tt(d);return np.tanh(2*np.sin(2*np.pi*np.where((t*3)%1<.5,520,390)*t))*.3*np.minimum(1,(d-t)/.2)
+def roll(d):t=tt(d);return flt(nz(d),'band',[60,260])*(1+.6*np.sin(2*np.pi*4.5*t))*np.minimum(1,np.minimum(t/.2,(d-t)/.3))
+def snip():
+    y=np.zeros(int(.2*S))
+    for o in(0,.05):t=tt(.05);add(y,flt(nz(.05),'high',4500)*np.exp(-t*90),o)
+    return y
+def bells(d):
+    y=np.zeros(int((d+.3)*S));t=0
+    while t<d:
+        x=tt(.16);add(y,sum(np.sin(2*np.pi*f*x) for f in(4100,5230,6480))*np.exp(-x*26)/3,t,.8);t+=.17
+    return y
+def hum(d,f=60):t=tt(d);return (np.sin(2*np.pi*f*t)+.4*np.sin(4*np.pi*f*t))*np.minimum(1,np.minimum(t/.4,(d-t)/.4))*.3
+def beep():t=tt(.12);return np.sin(2*np.pi*1400*t)*np.sin(np.pi*t/.12)
+def kidcry(d):t=tt(d);f=620+90*np.sin(2*np.pi*2.2*t)+14*np.sin(2*np.pi*7*t);p=2*np.pi*np.cumsum(f)/S;return flt(np.tanh(2*np.sin(p)+np.sin(2*p)),'band',[600,3200])*np.maximum(0,np.sin(2*np.pi*1.1*t))**.5*.4
+st=lambda k,o=0:L[k]['start']+o
+en=lambda k,o=0:L[k]['end']+o
+hz=lambda m:440*2**((m-69)/12)
+C_,F_,G_,D_,A_=(48,60,64,67),(53,60,65,69),(55,59,62,67),(50,62,66,69),(57,60,64,69)
+A1=[(67,1.5),(65,.5),(64,1),(62,1),(60,1),(62,1),(64,1),(60,1),(62,.5),(64,.5),(65,.5),(62,.5),(64,1.5),(62,.5),(60,1),(59,1),(60,2)]
+DECK=(A1*2+[(62,1.5),(64,.5),(65,1),(62,1),(64,1.5),(65,.5),(67,1),(62,1),(64,.5),(66,.5),(67,1),(69,.5),(71,.5),(72,1),(71,1),(69,1),(67,2)]+A1[:8]+[(69,.5)]*4+[(67,1.5),(65,.5),(64,1),(62,1),(60,2)],4,[C_,C_,G_,C_]*2+[G_,C_,G_,G_,C_,C_,F_,C_])
+j=[(64,1),(64,1),(64,2),(64,1),(64,1),(64,2),(64,1),(67,1),(60,1.5),(62,.5),(64,4),(65,1),(65,1),(65,1.5),(65,.5),(65,1),(64,1),(64,1),(64,.5),(64,.5)]
+JING=(j+[(64,1),(62,1),(62,1),(64,1),(62,2),(67,2)]+j+[(67,1),(67,1),(65,1),(62,1),(60,4)],4,[C_,C_,C_,C_,F_,C_,D_,G_,C_,C_,C_,C_,F_,C_,G_,C_])
+SIL=([(67,1.5),(69,.5),(67,1),(64,3)]*2+[(74,2),(74,1),(71,3),(72,2),(72,1),(67,3)]+[(69,2),(69,1),(72,1.5),(71,.5),(69,1),(67,1.5),(69,.5),(67,1),(64,3)]*2+[(74,2),(74,1),(77,1.5),(74,.5),(71,1),(72,3),(76,3),(72,1),(67,1),(64,1),(67,1.5),(65,.5),(62,1),(60,3)],3,[C_]*4+[G_,G_,C_,C_]+[F_,F_,C_,C_]*2+[G_,G_,C_,C_,C_,G_,C_,C_])
+def pluck(f,d):x=tt(min(1.1,d+.35));return (np.sin(2*np.pi*f*x)+.45*np.sin(4*np.pi*f*x)*np.exp(-x*5)+.2*np.sin(8*np.pi*f*x)*np.exp(-x*12))*np.exp(-x*5)
+def bell(f,d):x=tt(1.2);return (np.sin(2*np.pi*f*x)+.5*np.sin(2*np.pi*f*2.76*x)*np.exp(-x*6)+.25*np.sin(2*np.pi*f*5.4*x)*np.exp(-x*12))*np.exp(-x*4)
+def choir(f,d):
+    x=tt(d+.25);o=0
+    for k in(-.006,0,.005):
+        p=2*np.pi*f*(1+k)*x+.05*np.sin(2*np.pi*5*x);o=o+sum(np.sin(h*p)*a for h,a in((1,1),(2,.55),(3,.3),(4,.12)))
+    return o/3*np.minimum(1,np.minimum(x/.12,(d+.25-x)/.25))
+def kick():x=tt(.22);return np.sin(2*np.pi*(50*x+5*(1-np.exp(-x*40))))*np.exp(-x*14)
+def play(a,z,tune,bpm,style,g=1,tr=0,skip=0):
+    mel,bpb,ch=tune;b=60/bpm;tot=sum(d for _,d in mel);t=a;i=0
+    while t<z-.05:
+        m,d=mel[i%len(mel)];f=hz(m+tr)
+        if style=='choir':
+            add(mu,choir(f,d*b)*.9,t,g*.32);add(mu,choir(f/2,d*b),t,g*.2)
+        elif style=='soft':add(mu,bell(f*2,d*b),t,g*.16)
+        elif style=='sneak':add(mu,pluck(f/2,d*b),t,g*.4)
+        else:add(mu,pluck(f*2,d*b),t,g*.27);add(mu,bell(f*4,d*b),t,g*.05);add(mu,pluck(f,d*b),t,g*.2)
+        t+=d*b;i+=1
+    k=0
+    while a+k*b/2<z-.05:
+        q=a+k*b/2;bt=k/2;c=[x+tr for x in ch[int(bt//bpb)%len(ch)]];on=k%2==0;inb=int(bt%bpb)
+        if style in('party','riot'):
+            x=tt(.3)
+            if on:add(mu,kick(),q,g*(.95 if inb%2==0 or style=='riot' else .5))
+            if on and inb%2==1:add(mu,snare(),q,g*.5)
+            bs=np.sin(2*np.pi*hz(c[0]-12)*x);bs=np.tanh(bs*(4 if style=='riot' else 1.6));add(mu,bs*np.exp(-x*6),q,g*.42)
+            if not on:
+                for m in c[1:]:add(mu,pluck(hz(m),.1)[:int(.16*S)]*np.linspace(1,0,int(.16*S)),q,g*.12)
+            add(mu,flt(nz(.05),'high',7000)*np.exp(-tt(.05)*70),q,g*.2)
+        elif style in('soft','choir'):
+            if on and inb==0:
+                for m in c[1:]:add(mu,choir(hz(m),b*bpb*.95),q,g*.055)
+        elif style=='sneak' and on:
+            x=tt(.3);add(mu,np.sin(2*np.pi*hz(c[0]-12)*x)*np.exp(-x*8),q,g*.4)
+        k+=1
+def F(f,k,o=0,g=.3):add(fx,f,st(k,o),g)
+if e=='e1':
+    play(0,st('set1',-.1),DECK,150,'riot');play(st('set1'),st('set2',.9),DECK,112,'soft',1.3);play(st('boat',-.05),st('party',-.1),DECK,120,'sneak',1,-3)
+    play(st('party',-.05),st('cap0',-.1),DECK,148,'party',1.15);play(st('hide1'),en('hide1'),DECK,120,'sneak',.9,-3);play(st('dav0'),st('dav2',-.1),DECK,150,'party',.8)
+    play(st('riot1',2.7),st('morn',-.1),DECK,160,'riot',1.05);play(st('trial',.6),st('vote1',-.1),DECK,104,'soft',1.2);play(st('vote1'),T['dur'],DECK,132,'party',.9)
+    for k in('hook2','set1','boat','party','hide1','dav0','dav1','riot2','trial','vote1','follow'):F(who(),k,-.18,.28)
+    F(glass(9),'hook1',.05,.8);F(crowd(3.2),'hook1',0,.25);F(boom(),'hook2',.1,.7);F(ding(),'hook2',.3,.2);F(boom(),'set1',4.75,.55);F(bad(),'set2',1.0,.35);F(wind(6.2),'boat',0,.25)
+    for i in range(4):F(splash(),'boat',.4+i*1.5,.2)
+    F(pop(300),'boat',3.2,.5);F(crowd(3.2),'party',-.05,.3);F(scr(),'cap0',-.25,.6);F(boom(),'cap0',.25,.9)
+    for i in range(3):F(thud(),'cap0',.1+i*.4,.7)
+    F(thud(),'hide1',.4,.7);F(pop(500),'hide1',2.7,.5);F(ding(),'hide1',4.0,.2)
+    for i in range(9):F(thud(),'dav0',i*.24,.35)
+    F(scr(),'dav2',-.1,.5);F(boom(),'dav2',.35,.8);F(pop(700),'dav2',1.0,.4);F(shim(),'dav3',1.8,.22)
+    F(rolls(2.4),'riot1',.4,.16);F(crowd(9),'riot1',2.7,.3)
+    for o in(0,.7,1.4):F(thud(),'riot2',o,.6)
+    for o in(3.15,3.5,3.95,4.4,4.9):F(glass(7),'riot2',o,.65)
+    F(boom(),'riot2',3.15,.7);F(rolls(1.5),'morn',.1,.28);F(pop(380),'morn',2.6,.5);F(pop(330),'morn',3.6,.5)
+    F(thud(),'trial',.85,1.1);F(thud(),'trial',1.2,1.1);F(trom(),'trial',1.9,.18)
+if e=='e2':
+    play(0,st('set1',-.1),DECK,132,'party',.95);play(st('sing1',.35),st('sing2',.1),SIL,104,'choir',1.5);play(st('sing2',.35),st('walk1',-.05),JING,150,'choir',1.0)
+    play(st('meet',-.05),st('gen',-.1),DECK,138,'party',1.0);play(st('end1',.1),st('vote1',-.1),SIL,104,'soft',2.0);play(st('vote1'),T['dur'],DECK,126,'party',.9)
+    for k in('hook2','set1','lights','sing2','walk1','meet','trade','beer','hair','ball1','gen','vote1','follow'):F(who(),k,-.18,.26)
+    F(boom(),'hook1',.8,.6);F(crowd(1.5),'hook2',0,.3);F(wind(13),'set1',0,.42)
+    for o in(1.0,3.6):F(boom(),'set1',o,.28)
+    F(pop(420),'set2',1.3,.4)
+    for i in range(7):F(ding(),'lights',.5+i*.28,.14)
+    F(clap(1.2),'sing2',.2,.3);F(wind(5.4),'walk1',-.1,.45);F(boom(),'walk1',1.75,.4);F(boom(),'walk2',.0,.5);F(shim(),'walk2',.7,.25)
+    F(crowd(4.8),'meet',.4,.26);F(pop(600),'trade',.7,.45);F(ding(),'trade',1.1,.2);F(roll(3),'beer',0,1.0);F(crowd(2),'beer',1,.24)
+    for i in range(9):F(snip(),'hair',.4+i*.48,.45)
+    for i in range(6):F(thud(),'ball1',.1+i*.42,.55)
+    F(crowd(2.3),'ball1',2.55,.38);F(clap(2),'ball1',2.6,.2);F(scr(),'gen',-.2,.5)
+    for i in range(5):F(thud(),'gen',.55+i*.785,.9)
+    F(wind(4),'end1',0,.4);F(shim(),'end2',2.2,.22);F(pop(500),'vote1',.4,.3)
+if e=='e3':
+    play(0,st('hook2',-.05),JING,150,'soft',1.7);play(st('hook2'),st('set1',-.1),JING,150,'party',.6);play(st('set1'),st('ring',.3),JING,96,'sneak',.9,-3)
+    play(st('ad'),st('cry',.7),JING,140,'soft',1.7);play(st('ho',-.05),st('board1',-.05),JING,160,'party',1.1);play(st('board1'),st('board2',-.05),JING,120,'sneak',.9)
+    play(st('call',-.05),st('now2',-.05),JING,152,'party',.9);play(st('now2'),st('vote1',-.1),JING,120,'soft',1.8);play(st('vote1'),T['dur'],JING,140,'party',.8)
+    for k in('hook2','set1','shoup','kid1','prank','ad','cry','board1','call','next','now','now2','vote1','follow'):F(who(),k,-.18,.26)
+    F(ding(),'hook1',.1,.15);F(boom(),'hook2',.0,.8);F(hum(9.5),'set1',0,.4)
+    for i in range(6):F(beep(),'set1',.6+i*1.35,.07)
+    F(ring(1.0),'ring',1.92,.32);F(ring(.75),'ring',2.88,.22);F(boom(),'ring',1.9,.6);F(thud(),'shoup',.4,.7);F(hum(1.5),'shoup',0,.4)
+    F(boom(),'prank',.0,.6);F(bad(),'prank',.8,.35);F(shim(),'ad',.25,.2);F(pop(400),'ad',3.3,.4);F(bad(),'ad',3.6,.35)
+    F(kidcry(1.5),'cry',1.2,.2);F(boom(),'cry',2.75,.4);F(crowd(1),'ho',.1,.12);F(shim(),'ho',.1,.25)
+    F(thud(),'board1',2.35,.9);F(pop(700),'board1',2.4,.4);F(scr(),'board2',-.15,.5);F(alarm(1.0),'board2',0,.3);F(boom(),'board2',1.1,.9);F(pop(600),'board2',1.0,.35)
+    F(ding(),'call',.4,.25);F(bells(3),'call',3.0,.22);F(wind(3),'call',3,.2);F(crowd(3),'next',0,.3);F(clap(2.8),'next',.1,.2)
+    for o in(.2,1.6,3.6,4.9):F(ring(.35),'now',o,.07)
+    F(crowd(6),'now',0,.1);F(shim(),'now2',.1,.25);F(ring(.8),'vote1',-.05,.16);F(ring(.8),'vote1',1.3,.13)
+for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
+F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
+ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)
+bg=fx*.5*(1-.25*np.clip(ev*8,0,1))+mu*.24*duck
+gc=np.ones(n)
+for l in T['lines']:
+    i,q=int(l['start']*S),int(l['end']*S);rr=lambda x:np.sqrt((x**2).mean())+1e-9
+    gc[max(0,i-2400):q]=min(1,rr(vo[i:q]*.92)*10**(-10/20)/rr(bg[i:q]))
+gc=np.convolve(np.pad(gc[::48],60,'edge'),np.ones(121)/121,'valid');gc=np.interp(np.arange(n),np.arange(len(gc))*48,gc);bg*=gc
+mix=vo*.92+bg;mix=np.tanh(mix*1.1)/np.tanh(1.1);f=np.ones(n);f[-4800:]=np.linspace(1,0,4800)
+sf.write(e+'/mix.wav',np.stack([mix*f]*2,1),S)
+r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);print(e,{l['id']:round(float(r(bg[int(l['start']*S):int(l['end']*S)])-r(vo[int(l['start']*S):int(l['end']*S)]*.92)),1) for l in T['lines']})

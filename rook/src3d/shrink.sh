@@ -1,0 +1,2 @@
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"); B=$(python3 -c "print(int(3.55e6*8/$D/1000-50))")
+nice ffmpeg -y -loglevel error -i "$1" -vf scale=720:1280 -c:v libx264 -preset slow -b:v ${B}k -pass 1 -passlogfile $2 -an -f null - && nice ffmpeg -y -loglevel error -i "$1" -vf scale=720:1280 -c:v libx264 -preset slow -b:v ${B}k -pass 2 -passlogfile $2 -c:a aac -b:a 48k -movflags +faststart $2
