@@ -29,3 +29,6 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
 Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party
+
+## Run 1 only
+First check that Christmas Truce went live on YouTube (LvQrBAEhAMg, 9:00 PM) and TikTok (9:05 PM Dec 23). Then on The Machine add rrv20 to STATS, add the 3 new TikToks to VIDS tt1 + STATS, and set LATEST[1].
