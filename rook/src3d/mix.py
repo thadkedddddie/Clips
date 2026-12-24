@@ -102,6 +102,128 @@ def play(a,z,tune,bpm,style,g=1,tr=0,skip=0):
             x=tt(.3);add(mu,np.sin(2*np.pi*hz(c[0]-12)*x)*np.exp(-x*8),q,g*.4)
         k+=1
 def F(f,k,o=0,g=.3):add(fx,f,st(k,o),g)
+def saw(f,d,c=2600):
+    x=tt(d);o=sum(((f*(1+k)*x+k*31)%1)*2-1 for k in(-.006,0,.007))/3;return flt(o,'low',c)
+def lead(f,d):x=tt(d+.12);return saw(f,d+.12,4200)*np.minimum(1,x/.006)*np.exp(-x*3.2)*np.minimum(1,(d+.12-x)/.05)
+def clp():
+    y=np.zeros(int(.25*S))
+    for o in(0,.011,.022):x=tt(.16);add(y,flt(nz(.16),'band',[900,5200])*np.exp(-x*30),o,.5)
+    return y
+def edm(a,z,prog,bpm,mel,g=1,full=1):
+    b=60/bpm;k=0
+    while a+k*b/4<z-.02:
+        q=a+k*b/4;bar=(k//16)%len(prog);c=prog[bar];st4=k%16
+        if st4%4==0 and full:add(mu,kick(),q,g*1.0)
+        if st4 in(4,12) and full:add(mu,clp(),q,g*.55)
+        if st4%4==2:add(mu,flt(nz(.09),'high',7000)*np.exp(-tt(.09)*40),q,g*.26)
+        if st4%4!=0:
+            x=tt(b/4);bs=np.tanh(2.5*np.sin(2*np.pi*hz(c[0]-12)*x))*np.exp(-x*5);add(mu,bs,q,g*.36)
+        if st4 in(0,3,6,10,13):
+            for m in c[1:]:add(mu,saw(hz(m),b*.32)*np.linspace(1,0,int(b*.32*S))**1.4,q,g*.13)
+        m=mel[k%len(mel)]
+        if m:add(mu,lead(hz(m),b/4*1.6),q,g*.2)
+        k+=1
+def pad(ms,d,cut=1300):
+    x=tt(d);return sum(saw(hz(m),d,cut) for m in ms)/len(ms)*np.minimum(1,np.minimum(x/(.35*d),(d-x)/(.3*d)))
+def piano(f,d=1.8):x=tt(d);return sum(np.sin(2*np.pi*f*h*x)*np.exp(-x*(2.2+h*1.1))/h**1.4 for h in(1,2,3,4,5))
+def tom():x=tt(.7);return np.sin(2*np.pi*(62*x+7*(1-np.exp(-x*22))))*np.exp(-x*6)
+def doc(a,z,prog,bpm,g=1,pulse=1,keys=1,tick=0):
+    b=60/bpm;k=0
+    while a+k*b<z-.05:
+        q=a+k*b;c=prog[(k//4)%len(prog)];L_=min(4*b+.5,z-q+.4)
+        if k%4==0:add(mu,pad(c,L_),q,g*.5);x=tt(L_);add(mu,np.sin(2*np.pi*hz(c[0]-12)*x)*np.minimum(1,np.minimum(x/.2,(L_-x)/.4)),q,g*.36)
+        if keys:
+            for j,m in((0,c[1]+12),(.5,c[2]+12)) if k%2==0 else ((0,c[-1]+12),):add(mu,piano(hz(m)),q+j*b,g*.2*keys)
+        if pulse:
+            for j in(0,.5):x=tt(b*.42);add(mu,np.tanh(2*np.sin(2*np.pi*hz(c[0])*x))*np.exp(-x*9),q+j*b,g*.26*pulse)
+            if k%4==0:add(mu,tom(),q,g*.8*pulse)
+            if k%8==7:add(mu,tom(),q+.5*b,g*.5*pulse)
+        if tick:
+            for j in(0,.5):add(mu,flt(nz(.03),'high',5000)*np.exp(-tt(.03)*160),q+j*b,g*.4*tick)
+        k+=1
+def riser(d):x=tt(d);return flt(nz(d),'band',[600,6000])*(x/d)**2.4
+Am,F_m,Cm_,Gm_=(45,57,60,64),(41,57,60,65),(48,55,60,64),(43,55,59,62)
+Dm,Bb,Am7=(38,53,57,62),(46,53,58,62),(45,52,57,60)
+def F(f,k,o=0,g=.3):add(fx,f,st(k,o),g)
+if e=='e1':
+    play(0,st('set1',-.1),DECK,150,'riot');play(st('set1'),st('set2',.9),DECK,112,'soft',1.3);play(st('boat',-.05),st('party',-.1),DECK,120,'sneak',1,-3)
+    play(st('party',-.05),st('cap0',-.1),DECK,148,'party',1.15);play(st('hide1'),en('hide1'),DECK,120,'sneak',.9,-3);play(st('dav0'),st('dav2',-.1),DECK,150,'party',.8)
+    play(st('riot1',2.7),st('morn',-.1),DECK,160,'riot',1.05);play(st('trial',.6),st('vote1',-.1),DECK,104,'soft',1.2);play(st('vote1'),T['dur'],DECK,132,'party',.9)
+    for k in('hook2','set1','boat','party','hide1','dav0','dav1','riot2','trial','vote1','follow'):F(who(),k,-.18,.28)
+    F(glass(9),'hook1',.05,.8);F(crowd(3.2),'hook1',0,.25);F(boom(),'hook2',.1,.7);F(ding(),'hook2',.3,.2);F(boom(),'set1',4.75,.55);F(bad(),'set2',1.0,.35);F(wind(6.2),'boat',0,.25)
+    for i in range(4):F(splash(),'boat',.4+i*1.5,.2)
+    F(pop(300),'boat',3.2,.5);F(crowd(3.2),'party',-.05,.3);F(scr(),'cap0',-.25,.6);F(boom(),'cap0',.25,.9)
+    for i in range(3):F(thud(),'cap0',.1+i*.4,.7)
+    F(thud(),'hide1',.4,.7);F(pop(500),'hide1',2.7,.5);F(ding(),'hide1',4.0,.2)
+    for i in range(9):F(thud(),'dav0',i*.24,.35)
+    F(scr(),'dav2',-.1,.5);F(boom(),'dav2',.35,.8);F(pop(700),'dav2',1.0,.4);F(shim(),'dav3',1.8,.22)
+    F(rolls(2.4),'riot1',.4,.16);F(crowd(9),'riot1',2.7,.3)
+    for o in(0,.7,1.4):F(thud(),'riot2',o,.6)
+    for o in(3.15,3.5,3.95,4.4,4.9):F(glass(7),'riot2',o,.65)
+    F(boom(),'riot2',3.15,.7);F(rolls(1.5),'morn',.1,.28);F(pop(380),'morn',2.6,.5);F(pop(330),'morn',3.6,.5)
+    F(thud(),'trial',.85,1.1);F(thud(),'trial',1.2,1.1);F(trom(),'trial',1.9,.18)
+if e=='e2':
+    play(0,st('set1',-.1),DECK,132,'party',.95);play(st('sing1',.35),st('sing2',.1),SIL,104,'choir',1.5);play(st('sing2',.35),st('walk1',-.05),JING,150,'choir',1.0)
+    play(st('meet',-.05),st('gen',-.1),DECK,138,'party',1.0);play(st('end1',.1),st('vote1',-.1),SIL,104,'soft',2.0);play(st('vote1'),T['dur'],DECK,126,'party',.9)
+    for k in('hook2','set1','lights','sing2','walk1','meet','trade','beer','hair','ball1','gen','vote1','follow'):F(who(),k,-.18,.26)
+    F(boom(),'hook1',.8,.6);F(crowd(1.5),'hook2',0,.3);F(wind(13),'set1',0,.42)
+    for o in(1.0,3.6):F(boom(),'set1',o,.28)
+    F(pop(420),'set2',1.3,.4)
+    for i in range(7):F(ding(),'lights',.5+i*.28,.14)
+    F(clap(1.2),'sing2',.2,.3);F(wind(5.4),'walk1',-.1,.45);F(boom(),'walk1',1.75,.4);F(boom(),'walk2',.0,.5);F(shim(),'walk2',.7,.25)
+    F(crowd(4.8),'meet',.4,.26);F(pop(600),'trade',.7,.45);F(ding(),'trade',1.1,.2);F(roll(3),'beer',0,1.0);F(crowd(2),'beer',1,.24)
+    for i in range(9):F(snip(),'hair',.4+i*.48,.45)
+    for i in range(6):F(thud(),'ball1',.1+i*.42,.55)
+    F(crowd(2.3),'ball1',2.55,.38);F(clap(2),'ball1',2.6,.2);F(scr(),'gen',-.2,.5)
+    for i in range(5):F(thud(),'gen',.55+i*.785,.9)
+    F(wind(4),'end1',0,.4);F(shim(),'end2',2.2,.22);F(pop(500),'vote1',.4,.3)
+if e=='e3':
+    play(0,st('hook2',-.05),JING,150,'soft',1.7);play(st('hook2'),st('set1',-.1),JING,150,'party',.6);play(st('set1'),st('ring',.3),JING,96,'sneak',.9,-3)
+    play(st('ad'),st('cry',.7),JING,140,'soft',1.7);play(st('ho',-.05),st('board1',-.05),JING,160,'party',1.1);play(st('board1'),st('board2',-.05),JING,120,'sneak',.9)
+    play(st('call',-.05),st('now2',-.05),JING,152,'party',.9);play(st('now2'),st('vote1',-.1),JING,120,'soft',1.8);play(st('vote1'),T['dur'],JING,140,'party',.8)
+    for k in('hook2','set1','shoup','kid1','prank','ad','cry','board1','call','next','now','now2','vote1','follow'):F(who(),k,-.18,.26)
+    F(ding(),'hook1',.1,.15);F(boom(),'hook2',.0,.8);F(hum(9.5),'set1',0,.4)
+    for i in range(6):F(beep(),'set1',.6+i*1.35,.07)
+    F(ring(1.0),'ring',1.92,.32);F(ring(.75),'ring',2.88,.22);F(boom(),'ring',1.9,.6);F(thud(),'shoup',.4,.7);F(hum(1.5),'shoup',0,.4)
+    F(boom(),'prank',.0,.6);F(bad(),'prank',.8,.35);F(shim(),'ad',.25,.2);F(pop(400),'ad',3.3,.4);F(bad(),'ad',3.6,.35)
+    F(kidcry(1.5),'cry',1.2,.2);F(boom(),'cry',2.75,.4);F(crowd(1),'ho',.1,.12);F(shim(),'ho',.1,.25)
+    F(thud(),'board1',2.35,.9);F(pop(700),'board1',2.4,.4);F(scr(),'board2',-.15,.5);F(alarm(1.0),'board2',0,.3);F(boom(),'board2',1.1,.9);F(pop(600),'board2',1.0,.35)
+    F(ding(),'call',.4,.25);F(bells(3),'call',3.0,.22);F(wind(3),'call',3,.2);F(crowd(3),'next',0,.3);F(clap(2.8),'next',.1,.2)
+    for o in(.2,1.6,3.6,4.9):F(ring(.35),'now',o,.07)
+    F(crowd(6),'now',0,.1);F(shim(),'now2',.1,.25);F(ring(.8),'vote1',-.05,.16);F(ring(.8),'vote1',1.3,.13)
+if e=='e4':
+    YD=([(67,.5),(67,.5),(69,.5),(71,.5),(67,.5),(71,.5),(69,.5),(62,.5),(67,.5),(67,.5),(69,.5),(71,.5),(67,1),(66,1),(67,.5),(67,.5),(69,.5),(71,.5),(72,.5),(71,.5),(69,.5),(67,.5),(66,.5),(62,.5),(64,.5),(66,.5),(67,1),(67,1),(64,.75),(66,.25),(64,.5),(62,.5),(64,.5),(66,.5),(67,1),(62,.75),(64,.25),(62,.5),(60,.5),(59,1),(62,1),(64,.75),(66,.25),(64,.5),(62,.5),(64,.5),(66,.5),(67,.5),(64,.5),(62,.5),(67,.5),(66,.5),(69,.5),(67,1),(67,1)],4,[(43,59,62,67),(43,59,62,67),(43,59,62,67),(50,57,62,66)]*2+[(48,60,64,67),(43,59,62,67),(48,60,64,67),(50,57,62,66)])
+    play(0,st('set1',-.1),YD,150,'riot',.9);play(st('set1'),st('pig1',-.05),YD,108,'soft',1.5);play(st('pig1'),st('shot1',.9),YD,104,'sneak',1);play(st('pay'),st('arr'),YD,112,'sneak',.9)
+    play(st('us',-.05),st('adm1',-.1),YD,144,'party',1.0);play(st('adm1'),st('adm2'),YD,116,'sneak',.9);play(st('share',-.05),st('kais',-.05),YD,132,'party',1.0);play(st('kais'),st('kais',2.1),YD,104,'soft',1.4);play(st('kais',2.25),st('end',-.1),YD,150,'party',.9);play(st('end'),st('vote1',-.1),SIL,110,'choir',1.4);play(st('vote1'),T['dur'],YD,128,'party',.85)
+    for k in('hook2','set1','pig1','shot1','pay','arr','us','gb','both1','both2','adm1','adm2','share','race','kais','end','vote1','follow'):F(who(),k,-.18,.26)
+    F(crowd(2.2),'hook1',0,.3);F(boom(),'hook2',.1,.8);F(ding(),'hook2',.3,.2);F(pop(500),'set1',4.2,.4);F(crowd(2.2),'set1',4.3,.2)
+    for i in range(9):F(snip(),'pig1',.5+i*.27,.4)
+    F(bad(),'pig1',3.15,.4);F(boom(),'shot1',1.35,1.6);F(flt(nz(.4),'low' if 0 else 'band',[200,6000])*np.exp(-tt(.4)*12),'shot1',1.35,1.3);F(pop(420),'shot1',1.6,.4)
+    F(shim(),'own',.1,.3);F(ding(),'pay',.6,.15);F(scr(),'pay',1.5,.5);F(pop(700),'pay',1.65,.45);F(boom(),'pay',2.75,.5);F(boom(),'arr',1.25,.6);F(crowd(1.6),'arr',1.2,.25)
+    F(rolls(1.4),'us',0,.25);F(wind(1.5),'gb',0,.3);F(splash(),'gb',.3,.35);F(boom(),'gb',.4,.6)
+    for i in range(6):F(pop(380+i*50),'both1',.05+i*.32,.35)
+    for i in range(3):F(thud(),'both1',3.6+i*.35,1.0)
+    F(boom(),'both2',.1,.8);F(crowd(2.6),'both2',0,.25);F(crowd(1.8),'adm1',0,.2)
+    for i in range(3):F(thud(),'adm1',2.6+i*.25,.7)
+    F(scr(),'adm2',-.15,.45);F(boom(),'adm2',.2,.7);F(ding(),'share',3.0,.25);F(crowd(3.3),'race',0,.32);F(clap(3),'race',.1,.2)
+    for i in range(6):F(thud(),'race',1.75+i*.3,.5)
+    F(rolls(1.9),'kais',.2,.14);F(clap(1.5),'kais',2.3,.3);F(crowd(1.6),'kais',2.3,.3);F(shim(),'end',.6,.35);F(pop(500),'vote1',.4,.3)
+if e=='e5':
+    a_=[(69,1),(69,.5),(69,.5),(69,1),(69,.5),(69,.5),(69,1),(62,1),(65,1),(69,1),(67,1),(67,.5),(67,.5),(67,1),(67,.5),(67,.5),(67,1),(60,1),(64,1),(67,1),(69,1),(69,.5),(69,.5),(69,1),(69,.5),(69,.5),(69,1),(71,1),(72,1),(74,1),(72,1),(69,1),(67,1),(64,1),(62,2),(62,2)]
+    DS=(a_,4,[(50,57,62,65),(50,57,62,65),(48,55,60,64),(48,55,60,64),(50,57,62,65),(50,57,62,65),(48,55,60,64),(50,57,62,65)])
+    play(0,st('set1',-.1),DS,170,'riot',.9);play(st('set1'),st('ask',-.05),DS,150,'party',.95);play(st('ask'),en('ask'),DS,120,'sneak',.9);play(st('fifty'),st('ton',-.05),DS,120,'sneak',.9)
+    play(st('wait',1.55),st('nap',-.1),DS,132,'party',.8);play(st('nap'),st('nap',1.7),DS,172,'party',1);play(st('poem1'),st('poem2',1.2),SIL,120,'soft',1.5);play(st('game',-.05),st('joke',-.05),DS,168,'party',1.05)
+    play(st('joke'),en('joke'),DS,112,'soft',1.5);play(st('paid',-.05),st('back',-.1),DS,176,'party',1);play(st('back'),st('caught',-.1),DS,150,'riot',.9,-5);play(st('end1'),st('end2',-.1),DS,140,'riot',.85,-5);play(st('end3'),st('vote1',-.1),DECK,150,'party',.95);play(st('vote1'),T['dur'],DS,150,'party',.85)
+    for k in('hook2','set1','ask','fifty','ton','wait','nap','poem1','poem2','game','joke','paid','back','caught','end1','end3','vote1','follow'):F(who(),k,-.18,.26)
+    F(crowd(1.8),'hook1',0,.3);F(boom(),'hook1',1.1,.6);F(scr(),'hook2',-.1,.5);F(splash(),'set1',.2,.3);F(splash(),'set1',1.4,.25);F(boom(),'set1',5.0,.6);F(thud(),'set1',4.95,.9)
+    F(pop(500),'ask',.6,.4);F(bad(),'laugh',.1,.2);F(pop(650),'laugh',1.0,.3);F(ding(),'fifty',3.05,.4);F(boom(),'fifty',3.05,.7)
+    for i in range(14):F(thud(),'ton',.28+i*.05,.5);F(ding(),'ton',.3+i*.05,.05)
+    F(shim(),'ton',1.0,.3);F(splash(),'wait',.3,.25);F(crowd(1.7),'nap',0,.28);F(scr(),'nap',1.6,.6);F(wind(2),'nap',1.8,.3);F(boom(),'poem2',1.25,.6)
+    for i in range(3):F(pop(420),'game',.2+i*.5,.35)
+    F(clap(1.5),'game',1.6,.2);F(shim(),'game',3.15,.25);F(crowd(1.7),'joke',2.5,.4);F(ding(),'paid',.2,.3);F(clap(3),'paid',.8,.2);F(boom(),'back',.05,.8);F(rolls(2.2),'back',.1,.2)
+    for i in range(3):F(splash(),'back',2.4+i*.6,.35)
+    F(scr(),'caught',.75,.55);F(boom(),'caught',.85,.8);F(thud(),'end1',.2,.9);F(ding(),'end1',.4,.25);F(boom(),'end2',-.05,1.2);F(thud(),'end2',0,1.3);F(trom(),'end2',.8,.12);F(crowd(2.3),'end3',0,.3);F(pop(500),'vote1',.4,.3)
+pul=(2.9,3.6,4.2)
 if e=='e1':
     play(0,st('set1',-.1),DECK,150,'riot');play(st('set1'),st('set2',.9),DECK,112,'soft',1.3);play(st('boat',-.05),st('party',-.1),DECK,120,'sneak',1,-3)
     play(st('party',-.05),st('cap0',-.1),DECK,148,'party',1.15);play(st('hide1'),en('hide1'),DECK,120,'sneak',.9,-3);play(st('dav0'),st('dav2',-.1),DECK,150,'party',.8)
@@ -198,6 +320,26 @@ if e=='e6':
     F(wind(7),'bat1',0,.25);F(thud(),'bat2',.55,1.0);F(shim(),'bat2',1.1,.25)
     for i in range(5):F(thud(),'bat2',1.3+i*.5,.6)
     F(clap(1.8),'promo',0,.3);F(crowd(1.8),'promo',0,.3);F(boom(),'promo',1.65,.7);F(ding(),'promo',1.75,.4);F(crowd(2.4),'end2',.5,.3);F(pop(500),'vote1',.4,.3)
+if e=='e7':
+    A=[Am,F_m,Dm,Am]
+    doc(0,st('set1',-.1),[Am,F_m],96,1.2,.9,1);doc(st('set1'),st('coll',-.1),[Am,F_m,Cm_,Gm_],84,1,.25,1.1);doc(st('coll'),st('coll',1.4),[Am],96,1,.8,.5);doc(st('coll',2.0),st('warn',-.1),[Am,Dm],88,1,.6,1);doc(st('warn'),st('leave',-.1),[Dm,Am],120,1.2,1.1,0,1);doc(st('leave'),st('back',-.1),[Am,F_m],80,1,.3,1,1)
+    doc(st('back'),st('msg1',-.1),[Am,F_m],108,1.1,.8,.7,1);doc(st('msg1'),en('msg2',-.2),[F_m,Cm_,Gm_,Am],72,1.25,.2,1.3);doc(st('big',.2),st('surv',-.1),[Am,Dm],58,1,0,1);doc(st('surv'),st('tree',-.1),[F_m,Am],76,1,.25,1.1);doc(st('tree'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],80,1.35,.3,1.4);doc(st('vote1'),T['dur'],[Am,F_m],96,1,.7,.8)
+    for k in('hook2','set1','coll','crowd','warn','train','back','surv','heard','tree','vote1','follow'):F(who(),k,-.18,.2)
+    crk=lambda d:sum(np.roll(flt(nz(d),'band',[700,5200]),i*97)*(rng.random(int(d*S))>.9985).astype(float).cumsum()%2*0 for i in range(1))+flt(nz(d),'band',[90,700])*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.4))*(.8+.2*np.sin(2*np.pi*7*tt(d)))
+    horn=lambda d,f=98:np.tanh(3*np.sin(2*np.pi*f*tt(d))+2*np.sin(2*np.pi*f*1.26*tt(d)))*np.minimum(1,np.minimum(tt(d)/.15,(d-tt(d))/.4))
+    F(crk(2.9),'hook1',0,.8);F(boom(),'hook2',.05,.6);F(horn(1.6),'set1',.4,.12);F(wind(3),'set1',0,.3);F(horn(1.1,120),'coll',.1,.16);F(boom(),'coll',1.5,1.4);F(flt(nz(1.0),'band',[120,1800])*np.exp(-tt(1.0)*4),'coll',1.5,1.1);F(crk(1.6),'coll',4.4,.7);F(crk(2.6),'fire',0,.9);F(crk(1.8),'crowd',0,.6);F(crowd(3.2),'crowd',0,.12)
+    for i in range(5):F(thud(),'warn',i*.16,.7)
+    for i in range(5):F(thud(),'leave',.1+i*.24,.5)
+    def mor(k,a,z,g):
+        x=a;i=0;pt=(1,1,1,1,0,3,1,3,0,1,3,1,0,1,3,0,3,1,0)
+        while x<z:
+            d=pt[i%len(pt)];i+=1
+            if d==0:x+=.16;continue
+            n=.055*d;y=tt(n);F(np.sin(2*np.pi*760*y)*np.minimum(1,np.minimum(y/.004,(n-y)/.006)),k,x,g);x+=n+.055
+    mor('hook2',0,1.5,.16);mor('set1',3.5,5.6,.12);mor('back',1.35,2.4,.2);mor('msg1',0,5.0,.17);mor('msg2',0,L['msg2']['end']-L['msg2']['start']-.1,.17);mor('heard',0,2.2,.1)
+    chug=lambda d:flt(nz(d),'band',[120,1500])*np.maximum(0,np.sin(2*np.pi*4.2*tt(d)))**2*np.minimum(1,(d-tt(d))/.2)
+    F(chug(3.2),'train',1.75,.6);F(horn(.9,330),'train',2.4,.1);F(chug(1.8),'tree',0,.45);F(hum(.5,48),'blast',-.5,0)
+    F(boom(),'blast',.75,2.6);x=tt(4.2);F((flt(nz(4.2),'low',220)*2.2+flt(nz(4.2),'band',[220,1600])*.5*np.exp(-x*1.6))*np.exp(-x*.95)*np.minimum(1,x/.01),'blast',.75,2.6);F(wind(8),'big',3.0,.7);F(shim(),'tree',1.75,.3);F(bells(.01),'tree',0,0)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)

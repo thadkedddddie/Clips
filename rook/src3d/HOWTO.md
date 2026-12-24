@@ -5,8 +5,8 @@ Account = Rook Retells (YouTube UCxur9RqiIYIwp8-NgN1JUbg, TikTok @rook.retells).
 Stop: last run is Dec 24, 8 PM ET. Nothing new after 10 PM ET Dec 24.
 
 ## Each run
-1. Pick one true, weird, funny story from history (2-4 searches; at least two good sources per claim; drop myths or say "the story goes").
-   Party-comedy energy, clear twist. No gore, no hard drugs, no real modern person made to look bad, no invented quotes for real people.
+1. SERIOUS TONE (Thad, Dec 24): real events told straight and dramatic, not funny. No gag bubbles, dancing or party music. Pick one gripping true story from history (2-4 searches; at least two good sources per claim; drop myths or say "the story goes").
+   Clear stakes and a real turn. Say it when historians disagree. No gore, no hard drugs, no real modern person made to look bad, no invented quotes for real people.
    Mix eras and places. Skip anything in DONE below or already on either channel.
 2. Script about 165-185 spoken words, 66-75 seconds (never under 61). Hook in the first 3 seconds, "you" as the character,
    a % meter, twist, then vote1 / voteA / voteB, then "Follow for daily history stories."
@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917)
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -47,3 +47,10 @@ Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon
 ## Another chat also posts here (seen Dec 24, 2:30 AM)
 Thad's other chat makes recent-event Rook videos with this same engine: Everest 6 days alone (TikTok 3:35 AM), Louvre heist (5:35 AM), Artemis II / farthest humans (likely ~7:35 AM). Never repeat those topics, never touch those posts,
 check both content lists for new scheduled posts each run, and keep at least 45 min between posts.
+
+## Serious episodes, the quick way (e7 = Halifax is the pattern)
+- voice7.py via ep7.py; build7.sh / sheet7.sh / go7.sh use overlay2.js (METER.txt labels, BUB=[]). doc() from mix2.py is now inside mix.py.
+- Render is about 8 min, enc.sh about 4 min. `.visible` must be true/false, never 0/1 (three.js ignores 0).
+- e7.js has: harbor + steamers, fire, smoke, steam, explosion cloud, white flash, station office, telegraph desk, clock, wires, steam train + cars, ruins, city Christmas tree, 1910s hats and coats.
+- shrink.sh leaves *.log and *.mbtree files: delete them before committing.
+- YouTube views on the back-to-back posts have been near 0. Check this at the 10:10 AM halfway run.
