@@ -38,3 +38,7 @@ Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon
 - YouTube dialog: Next is at the bottom right (its height changes with the window), so take a screenshot first.
 - e5.js has: pirates, Romans (toga, helmets, laurel), island day/night, ship deck, galleys, campfire, chest, cage, throne. eng.js at() now resets tilt, so set g.rotation.x AFTER at().
 - e6.js has: bear (a Guy with fur, works with every pose), Polish/British soldiers, truck, ammo crates, desert camp day/night, showers, dock + ship, hill, zoo, badge.
+
+## Another chat also posts here (seen Dec 24, 2:30 AM)
+Thad's other chat makes recent-event Rook videos with this same engine: Everest 6 days alone (TikTok 3:35 AM), Louvre heist (5:35 AM), Artemis II / farthest humans (likely ~7:35 AM). Never repeat those topics, never touch those posts,
+check both content lists for new scheduled posts each run, and keep at least 45 min between posts.
