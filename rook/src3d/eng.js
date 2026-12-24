@@ -69,7 +69,7 @@ class Guy{
   const op=p.open;this.m.visible=this.tg.visible=this.teeth.visible=op>.08;this.m.scale.set(.1+.05*op*(p.mouth=='smile'?1.4:.6),.03+.12*op,.05);this.m.position.y=-.27;this.tg.position.y=-.27-.07*op;this.tg.scale.set(.065,.03*op+.01,.035);this.teeth.position.y=-.27+.085*op;this.teeth.scale.set(.7+.4*op,op>.35?1:.01,1);
   const sh=op<=.08;this.sm.visible=sh&&p.mouth=='smile';this.fr.visible=sh&&p.mouth=='frown';this.fl.visible=sh&&p.mouth=='flat';this.sm.position.y=-.2;this.fr.position.y=-.36;
   return this}
- at(x,y,z,r=0){this.g.position.set(x,y,z);this.g.rotation.y=r;return this}
+ at(x,y,z,r=0){this.g.position.set(x,y,z);this.g.rotation.set(0,r,0);return this}
 }
 // hair
 const curls=(h,m)=>{for(let i=0;i<26;i++){const a=i*2.4,q=i/26,y=.62-q*.5,r=Math.sqrt(Math.max(0,.36-(y-.05)**2))*.95;const x=Math.cos(a)*r,z=Math.sin(a)*r-.08;if(z>.18&&y<.5)continue;ball(h,m,.17,x,y-.08,z)}for(let i=0;i<5;i++)ball(h,m,.13,-.28+i*.14,.52+Math.sin(i*2)*.03,.26)};
