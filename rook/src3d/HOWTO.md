@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -81,3 +81,12 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 ## e10 = Okene
 - e10.js has: sea with animated waves, breaking wave, rain, tugboat (upright and upside down), sea floor, bubbles, flooded cabin with see-through water, flooded hallway, divers with helmets and lamps, close-up hands, pressure chamber, deck, reef with fish, scuba suit + mask.
 - eng/common also own `buzz` and `swoop` hair. Underwater shots need key light about 2.3 or faces go too dark.
+
+## VIDEO 8 IS ALREADY MADE (Dec 24, 11:12 AM): the 12:10 PM run only needs to post it
+- Files: "Rook Retells - The Girl Who Saved the Beach.mp4" (send to Thad), tilly_yt.mp4 (upload copy). 1:16, checked frame by frame.
+- TikTok caption: A 10 year old saved a whole beach because she paid attention in class. Thailand, 2004, true story. Stay with family or warn everyone, A or B? #truestory #history #tsunami #geography #storytime
+- YouTube title: A 10 year old saved 100 people because she paid attention in class. #shorts (add to OWED list if still capped)
+- Then Machine (rt26), repo ep27, and use the spare time to pre-build video 9 for the 2:10 PM run.
+- Thad, 10:56 AM: "Keep every 2 hours" (asked about pace, he chose this). Do not ask him again about pace today; just report views.
+- e11.js has: beach with foam shoreline, palms, umbrellas, hotel with balcony, classroom + chalkboard, big incoming wave, candles, family, guard, tourists.
+- The shirt YouTube channel (@membersofnothing) was terminated by YouTube on Dec 24. If Rook's Studio ever shows a warning, stop YouTube uploads and tell Thad right away.
