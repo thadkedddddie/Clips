@@ -4,6 +4,12 @@ Thad asked on Dec 23, 2026: "over the next 24 hours every two hours research a v
 Account = Rook Retells (YouTube UCxur9RqiIYIwp8-NgN1JUbg, TikTok @rook.retells). NOT Instagram. NOT Your Stories. Free only: no vidIQ credits.
 Stop: last run is Dec 24, 8 PM ET. Nothing new after 10 PM ET Dec 24.
 
+## VOICE AND LENGTH (Thad, Dec 24, applies to every video from now on)
+- Narrator = Kokoro Adam (am_adam) for every Rook video. NEVER use Michael (am_michael) again, for any part.
+- George (bm_george) is only for party videos, never Rook.
+- Every video is at least 61 seconds. Adam may read at a different speed than Michael, so check the printed length after recording.
+- The voice files now stop with an error if a line uses Michael or the audio is under 61 seconds. Fix the cause, don't remove the check.
+
 ## Each run
 1. SERIOUS TONE (Thad, Dec 24): real events told straight and dramatic, not funny. No gag bubbles, dancing or party music. Pick one gripping true story from history (2-4 searches; at least two good sources per claim; drop myths or say "the story goes").
    Clear stakes and a real turn. Say it when historians disagree. No gore, no hard drugs, no real modern person made to look bad, no invented quotes for real people.
@@ -36,7 +42,7 @@ Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon
 - Thad, Dec 24: Rook Retells should be serious, real events, not funny. Your Stories should be funny and party oriented.
 
 ## Tips (a run takes about 30 min)
-- voice4.py = voice.py with only one episode in EP. Copy it to voiceN.py and swap the lines.
+- voice4.py = voice.py with only one episode in EP. Copy it to voiceN.py and swap the lines. Narrator stays am_adam.
 - e4.js has reusable hats (nap/kepi/shako/bic/pickel/straw), belts, pig, rifle, flash, smoke, ships, flags, cannons, sacks, farm/beach/deck/palace sets. Copy what you need: each eN.js stands alone.
 - Use `nap` hair under tall hats (swoop pokes through). Camera z about 5 fits 2 people, 6+ for a group.
 - `grep -c` nothing: after sheet.sh pass times, e.g. `bash sheet.sh e4 3.0 16.9`, to see the exact moments.

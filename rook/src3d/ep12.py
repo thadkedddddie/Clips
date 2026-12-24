@@ -1,5 +1,5 @@
 s=open('voice.py').read()
-new='''R=("am_michael",1.14)
+new='''R=("am_adam",1.14)
 EP={'e12':[
 ("hook1",R,"This man was lost at sea, all alone, on a wooden raft, for 133 days.",.45),
 ("set1",R,"November 1942, World War 2. Poon Lim is a 24 year old steward on a British cargo ship.",.35),

@@ -1,5 +1,5 @@
 s=open('voice.py').read()
-new='''R=("am_michael",1.08)
+new='''R=("am_adam",1.08)
 EP={'e8':[
 ("hook1",R,"In 1983, a computer said nuclear missiles were coming.",.05),
 ("hook2",R,"One man had minutes to decide if it was real.",.45),

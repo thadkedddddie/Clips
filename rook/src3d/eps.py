@@ -1,4 +1,4 @@
-R=("am_michael",1.07);M=("am_michael",1.14);GM=("af_sarah",.98,.98);CO=("am_onyx",1.05);BR=("am_fenrir",1.12);DA=("am_eric",1.08);SA=("am_onyx",.95);SB=("bm_george",1.05)
+R=("am_adam",1.07);M=("bm_george",1.14);GM=("af_sarah",.98,.98);CO=("am_onyx",1.05);BR=("am_fenrir",1.12);DA=("am_eric",1.08);SA=("am_onyx",.95);SB=("bm_george",1.05)
 V=lambda a,b,c:[("vote1",a[0],a[1],.12),("voteA",a[0],b,.1),("voteB",a[0],c,.3)]
 EP={
 'e101':[
