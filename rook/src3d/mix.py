@@ -340,6 +340,22 @@ if e=='e7':
     chug=lambda d:flt(nz(d),'band',[120,1500])*np.maximum(0,np.sin(2*np.pi*4.2*tt(d)))**2*np.minimum(1,(d-tt(d))/.2)
     F(chug(3.2),'train',1.75,.6);F(horn(.9,330),'train',2.4,.1);F(chug(1.8),'tree',0,.45);F(hum(.5,48),'blast',-.5,0)
     F(boom(),'blast',.75,2.6);x=tt(4.2);F((flt(nz(4.2),'low',220)*2.2+flt(nz(4.2),'band',[220,1600])*.5*np.exp(-x*1.6))*np.exp(-x*.95)*np.minimum(1,x/.01),'blast',.75,2.6);F(wind(8),'big',3.0,.7);F(shim(),'tree',1.75,.3);F(bells(.01),'tree',0,0)
+if e=='e8':
+    def sir(d,g=1):
+        x=tt(d);f=520+230*np.sin(2*np.pi*.9*x-1.2);ph=np.cumsum(f)/S*2*np.pi;return np.tanh(1.6*np.sin(ph)+.5*np.sin(2*ph))*np.minimum(1,np.minimum(x/.08,(d-x)/.25))
+    bp=lambda f=880,d=.12:np.sin(2*np.pi*f*tt(d))*np.minimum(1,np.minimum(tt(d)/.004,(d-tt(d))/.02))
+    def every(k,a,z,step,w,g):
+        x=a
+        while x<z:F(w,k,x,g);x+=step
+    doc(.35,st('set1',-.1),[Am,F_m],112,1.1,1,.4);doc(st('set1'),st('alarm',-.1),[Am,Dm],76,.9,.15,.9);doc(st('alarm',.5),st('stakes',-.1),[Am,Am],120,1.2,1.1,0);doc(st('stakes'),st('think',-.1),[F_m,Cm_,Dm,Am],96,1.1,.9,.6);doc(st('think'),st('call',-.1),[Dm,Am],84,1,.35,1,1);doc(st('call'),st('wait',-.1),[F_m,Am],88,1.1,.6,.7,1);doc(st('wait'),st('none',-.6),[Am],60,.8,0,.3,1)
+    doc(st('sun'),st('log',-.1),[F_m,Cm_,Gm_,Am],80,1.2,.25,1.3);doc(st('log'),st('end',-.1),[Dm,Am],72,.9,.1,1);doc(st('end'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],80,1.35,.35,1.4);doc(st('vote1'),T['dur'],[Am,F_m],104,1,.9,.6)
+    for k in('hook2','set1','job','stakes','think','doubt','sun','log','end','vote1','follow'):F(who(),k,-.18,.2)
+    F(sir(4.2),'hook1',0,.12);F(hum(6,60),'set1',1.5,.05);every('set1',1.7,6.6,1.4,bp(1200,.06),.05);F(sir(4.6),'alarm',.35,.2);F(boom(),'alarm',.35,1.1);F(boom(),'alarm',2.9,1.0)
+    for x in(.05,.85,1.75):F(boom(),'more',x-.02,.9);F(bp(700,.35),'more',x,.22)
+    F(sir(5.2),'more',.1,.06);every('stakes',0,2.0,.5,bp(900,.1),.09);F(flt(nz(3),'band',[90,900])*np.minimum(1,np.minimum(tt(3)/.5,(3-tt(3))/.5)),'stakes',2.1,.6);F(riser(2),'stakes',2.6,.4)
+    tk=flt(nz(.03),'band',[1800,6000])*np.exp(-tt(.03)*140)
+    every('time',1.45,3.4,.5,tk,1.3);every('think',0,6.6,1.0,tk,.7);F(thud(),'call',.75,.6);every('wait',0,3.9,.5,tk,1.4);F(hum(4,48),'wait',0,.12)
+    F(shim(),'sun',.4,.35);F(shim(),'sun',2.7,.2);F(wind(5),'end',0,.2);F(thud(),'log',2.1,.5)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)

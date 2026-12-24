@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -54,3 +54,14 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - e7.js has: harbor + steamers, fire, smoke, steam, explosion cloud, white flash, station office, telegraph desk, clock, wires, steam train + cars, ruins, city Christmas tree, 1910s hats and coats.
 - shrink.sh leaves *.log and *.mbtree files: delete them before committing.
 - YouTube views on the back-to-back posts have been near 0. Check this at the 10:10 AM halfway run.
+
+## YouTube upload limit (hit Dec 24, 6:33 AM on the Rook channel)
+- Studio said "Daily upload limit reached. Verify, or wait 24 hours." Only Thad can verify. Do NOT try to get around it (no API, no other account).
+- OWED TO YOUTUBE, oldest first: petrov_yt.mp4 (title "The computer said 5 nuclear missiles were coming. He said no. #shorts"; already on TikTok 7722832671914691871).
+- Each run: try YouTube ONCE with the oldest owed video. If it goes through, post only that one and add the new video to this list. If it says limit, close the window, post the new one to TikTok only, add it here.
+- The tail of the list goes out on later days, spaced apart; say so in the 8:10 PM wrap-up.
+
+## e8 = Petrov (fastest run so far, posted 25 min after the start)
+- After ANY edit to eN.js run build7.sh (or sheet7.sh) before go7.sh: go does not rebuild. METER labels: 20 characters max or they run off the screen.
+- Fix a few seconds: `node r.mjs eN vid START END out.mp4` (frames), then trim + concat in ffmpeg.
+- e8.js has: bunker with alarm screens and sirens, control desk, phone, logbook, big clock, satellite + Earth, missiles, night city, sunrise path, officers.
