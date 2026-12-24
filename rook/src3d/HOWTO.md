@@ -28,7 +28,11 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859)
 
-## Run 1 only
-First check that Christmas Truce went live on YouTube (LvQrBAEhAMg, 9:00 PM) and TikTok (9:05 PM Dec 23). Then on The Machine add rrv20 to STATS, add the 3 new TikToks to VIDS tt1 + STATS, and set LATEST[1].
+## Tips from run 1 (whole run took about 35 min)
+- voice4.py = voice.py with only one episode in EP. Copy it to voiceN.py and swap the lines.
+- e4.js has reusable hats (nap/kepi/shako/bic/pickel/straw), belts, pig, rifle, flash, smoke, ships, flags, cannons, sacks, farm/beach/deck/palace sets. Copy what you need: each eN.js stands alone.
+- Use `nap` hair under tall hats (swoop pokes through). Camera z about 5 fits 2 people, 6+ for a group.
+- `grep -c` nothing: after sheet.sh pass times, e.g. `bash sheet.sh e4 3.0 16.9`, to see the exact moments.
+- YouTube dialog: Next is at the bottom right (its height changes with the window), so take a screenshot first.
