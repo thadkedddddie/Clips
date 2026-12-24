@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning, Poon Lim / 133 days on a raft (1942)
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -60,7 +60,8 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - OWED TO YOUTUBE, oldest first: petrov_yt.mp4 (title "The computer said 5 nuclear missiles were coming. He said no. #shorts"; already on TikTok 7722832671914691871);
   nome_yt.mp4 (title "The only way to save this town was dogs. #shorts"; already on TikTok 7722862576085781791). Tried 8:29 AM: still capped;
   okene_yt.mp4 (title "Trapped at the bottom of the ocean for 60 hours. #shorts"; already on TikTok 7722893345571261727). Tried 10:12 AM: still capped;
-  tilly_yt.mp4 (title "A 10 year old saved 100 people because she paid attention in class. #shorts"; already on TikTok 7722919973223501087). Tried 12:10 PM: still capped.
+  tilly_yt.mp4 (title "A 10 year old saved 100 people because she paid attention in class. #shorts"; already on TikTok 7722919973223501087). Tried 12:10 PM: still capped;
+  raft_yt.mp4 (title "He was alone on a raft in the ocean for 133 days. #shorts"; already on TikTok 7722955640187964703). Tried 2:26 PM: still capped.
 - Each run: try YouTube ONCE with the oldest owed video. If it goes through, post only that one and add the new video to this list. If it says limit, close the window, post the new one to TikTok only, add it here.
 - The tail of the list goes out on later days, spaced apart; say so in the 8:10 PM wrap-up.
 
@@ -91,3 +92,9 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - Thad, 10:56 AM: "Keep every 2 hours" (asked about pace, he chose this). Do not ask him again about pace today; just report views.
 - e11.js has: beach with foam shoreline, palms, umbrellas, hotel with balcony, classroom + chalkboard, big incoming wave, candles, family, guard, tourists.
 - The shirt YouTube channel (@membersofnothing) was terminated by YouTube on Dec 24. If Rook's Studio ever shows a warning, stop YouTube uploads and tell Thad right away.
+
+## e12 = Poon Lim (posted 2:32 PM, 22 min after the start)
+- run12.sh chains build, render, final cut and upload copy (about 14 min total). A tool call caps at 10 min: start it in the background, then wait.
+- e12.js has: raft (bobs with the sea: onR/sitR/stR, optional canvas roof), cargo ship + far ship, torpedo with foam trail, sinking ship, steward deck + tray, supplies, flashlight/spring/hook close-up, fishing line + fish, shark + fin, Navy plane, gulls, storm, fishing boat + 3 fishermen, map with a moving route, medal + hall, flare.
+- Seated heads get cut off by the top label: aim the camera at about y 1.7 and stay 4+ away.
+- 2:30 PM views: TikTok Truce 133, Santa 119, Hudson 120, Wojtek 152, Caesar 94, Pig War 78, Eggnog 94; every TikTok since 3:35 AM 0-4. YouTube: Truce 253, Santa 1,078, Pig War 32, rest 0-2.

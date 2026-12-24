@@ -406,6 +406,24 @@ if e=='e11':
     for k,d in(('hook1',4.6),('set1',5),('sea',6.4),('tell',2.8),('doubt',4),('cry',4.6),('dad',1.6),('tip',2.4),('vote1',9)):F(sea(d),k,0,.3)
     for k,x in(('hook1',.3),('set1',.6),('set1',2.4),('doubt',2.4)):F(gull(),k,x,.07)
     F(fizz(5),'sea',1.0,.35);F(fizz(2.4),'tip',0,.3);F(sea(4,90,900),'run',0,.7);F(riser(2.4),'wave',.05,.6);F(sea(3.6,40,700),'wave',0,1.8);F(boom(),'wave',1.95,1.9);F(flt(nz(2),'band',[150,4000])*np.exp(-tt(2)*1.7),'wave',1.95,1.5);F(sea(2.6,60,600),'none',-.35,.4);F(sea(4),'all',0,.25);F(shim(),'none',0,.2);F(shim(),'thx',.2,.25)
+if e=='e12':
+    sea=lambda d,lo=150,hi=1500:flt(nz(d),'band',[lo,hi])*(.6+.4*np.sin(2*np.pi*.28*tt(d)))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.5))
+    def gull():
+        y=tt(.35);return np.sin(2*np.pi*(1500*y-900*y*y+40*np.sin(2*np.pi*14*y)))*np.sin(np.pi*y/.35)
+    def horn(d=1.6):
+        y=tt(d);return sum(np.sin(2*np.pi*f*y)*a for f,a in((98,1),(147,.6),(196,.5),(294,.25)))*np.minimum(1,np.minimum(y/.12,(d-y)/.4))*.5
+    def prp(d):
+        y=tt(d);return np.tanh(2*np.sin(2*np.pi*(92*y-3*y*y))+np.sin(2*np.pi*(138*y-4*y*y)))*np.sin(np.pi*y/d)**1.5
+    def thud():
+        y=tt(.3);return np.sin(2*np.pi*(120*y-120*y*y))*np.exp(-y*16)
+    doc(0,st('set1',-.1),[Am,F_m],88,1.2,.4,1);doc(st('set1'),st('sink',-.1),[F_m,Cm_],84,1.05,.25,1.2);doc(st('sink'),st('raft',-.1),[Am,Dm],122,1.2,1.1,.3);doc(st('raft'),st('ship',-.1),[Dm,Am],80,1.05,.35,.9);doc(st('ship'),st('plane',-.1),[F_m,Am],88,1.1,.4,.9);doc(st('plane'),st('out',-.1),[Am,Dm],112,1.15,.8,.6);doc(st('out'),st('hk',-.1),[Am],60,1,0,1);doc(st('hk'),st('shark',-.1),[F_m,Cm_,Am],92,1.15,.5,1.1);doc(st('shark'),st('blue',-.1),[Am,Dm],126,1.2,1.1,.3);doc(st('blue'),st('map',-.1),[F_m,Cm_,Gm_,Cm_],84,1.35,.3,1.4);doc(st('map'),st('crew',-.1),[F_m,Cm_],84,1.1,.3,1.2);doc(st('crew'),st('king',-.1),[Am,F_m],60,1.1,0,1.1);doc(st('king'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],84,1.35,.35,1.4);doc(st('vote1'),T['dur'],[Am,F_m],100,1,.8,.7)
+    for k in('hook1','set1','raft','food','swim','ship','out','rain','blue','save','map','king','vote1','follow'):F(who(),k,-.18,.2)
+    for k,d in(('hook1',6),('set1',7),('raft',4.4),('food',4.2),('swim',3.5),('ship',3.4),('out',2.8),('hk',5.6),('shark',3.6),('blue',4.2),('save',5.3),('crew',2),('king',5.5),('vote1',9)):F(sea(d),k,0,.28)
+    F(horn(),'set1',.3,.45);F(sea(1.6,900,5000),'sink',0,.4);F(riser(1.5),'sink',.05,.4);F(boom(),'sink',1.55,1.7);F(flt(nz(1.4),'band',[100,2500])*np.exp(-tt(1.4)*2),'sink',1.55,1.2);F(sea(2.8,50,700),'sink',2.75,.9)
+    F(horn(2.0),'ship',.1,.2);F(prp(2.0),'plane',0,.3);F(sea(2.6,200,6000),'plane',1.55,1.0);F(boom(),'plane',2.2,.8);F(shim(),'hk',1.3,.3);F(sea(.5,900,6000),'hk',4.0,.8);F(sea(1.8,900,7000),'rain',0,.7)
+    for x in(1.6,2.6):F(thud(),'shark',x,.9);F(sea(.4,600,5000),'shark',x,.6)
+    for k,x in(('blue',2.4),('blue',3.2),('save',.4),('save',1.9),('king',2.4)):F(gull(),k,x,.07)
+    F(shim(),'save',3.0,.3);F(shim(),'king',.3,.25)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)
