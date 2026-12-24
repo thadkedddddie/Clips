@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear
 
 ## Tips (a run takes about 30 min)
 - voice4.py = voice.py with only one episode in EP. Copy it to voiceN.py and swap the lines.
@@ -37,3 +37,4 @@ Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon
 - `grep -c` nothing: after sheet.sh pass times, e.g. `bash sheet.sh e4 3.0 16.9`, to see the exact moments.
 - YouTube dialog: Next is at the bottom right (its height changes with the window), so take a screenshot first.
 - e5.js has: pirates, Romans (toga, helmets, laurel), island day/night, ship deck, galleys, campfire, chest, cage, throne. eng.js at() now resets tilt, so set g.rotation.x AFTER at().
+- e6.js has: bear (a Guy with fur, works with every pose), Polish/British soldiers, truck, ammo crates, desert camp day/night, showers, dock + ship, hill, zoo, badge.
