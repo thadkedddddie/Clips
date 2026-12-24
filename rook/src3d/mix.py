@@ -424,6 +424,20 @@ if e=='e12':
     for x in(1.6,2.6):F(thud(),'shark',x,.9);F(sea(.4,600,5000),'shark',x,.6)
     for k,x in(('blue',2.4),('blue',3.2),('save',.4),('save',1.9),('king',2.4)):F(gull(),k,x,.07)
     F(shim(),'save',3.0,.3);F(shim(),'king',.3,.25)
+if e=='e13':
+    def prp(d,f0=88,sw=0):
+        y=tt(d);return np.tanh(1.8*np.sin(2*np.pi*(f0*y-sw*y*y))+np.sin(2*np.pi*(f0*1.5*y-1.3*sw*y*y))+.5*np.sin(2*np.pi*(f0*.5*y)))*np.sin(np.pi*y/d)**1.2
+    wind=lambda d,lo=200,hi=900:flt(nz(d),'band',[lo,hi])*(.6+.4*np.sin(2*np.pi*.3*tt(d)))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.5))
+    def thud():
+        y=tt(.3);return np.sin(2*np.pi*(120*y-120*y*y))*np.exp(-y*16)
+    def crk():
+        return flt(nz(.12),'band',[2500,9000])*np.exp(-tt(.12)*30)
+    doc(0,st('set1',-.1),[F_m,Cm_],92,1.25,.4,1.3);doc(st('set1'),st('lift',-.1),[Am,F_m],76,1.1,.35,.9);doc(st('lift'),st('fence',-.1),[Dm,Am],100,1.15,.7,.8);doc(st('fence'),st('gum',-.1),[F_m,Cm_],80,1.1,.2,1.2);doc(st('gum'),st('prom',-.1),[Am,F_m],72,1.15,.1,1.2);doc(st('prom'),st('drop',-.1),[F_m,Cm_,Gm_],88,1.2,.35,1.3);doc(st('drop'),st('trbl',-.1),[F_m,Cm_,Gm_,Cm_],96,1.4,.5,1.5);doc(st('trbl'),st('gen',-.1),[Am,Dm],88,1.1,.6,.6);doc(st('gen'),st('end',-.1),[F_m,Cm_,Gm_,Cm_],96,1.35,.5,1.4);doc(st('end'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],80,1.35,.25,1.4);doc(st('vote1'),T['dur'],[Am,F_m],100,1,.7,.8)
+    for k in('hook1','set1','food','lift','fence','ask','gum','prom','chute','drop','trbl','gen','big','end','name','vote1','follow'):F(who(),k,-.18,.18)
+    F(prp(2.6),'hook1',0,.28);F(wind(5.5),'set1',0,.3);F(wind(3),'food',0,.25);F(prp(3.6,92),'lift',-.1,.4);F(prp(2.4),'drop',0,.45);F(prp(2.6,96,4),'drop',2.0,.35);F(prp(2.8),'big',3.0,.25);F(prp(3,46),'end',0,.22)
+    for x in(.1,.5,2.6,2.9):F(crk(),'gum',x,.5)
+    for x in(.3,1.0,1.7):F(crk(),'chute',x,.4)
+    F(shim(),'drop',2.5,.35);F(shim(),'hook1',2.0,.25);F(shim(),'big',3.2,.3);F(shim(),'name',.2,.25);F(thud(),'trbl',1.8,1.0);F(thud(),'set1',1.8,.8)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)

@@ -9,6 +9,9 @@ Stop: last run is Dec 24, 8 PM ET. Nothing new after 10 PM ET Dec 24.
 - George (bm_george) is only for party videos, never Rook.
 - Every video is at least 61 seconds. Adam may read at a different speed than Michael, so check the printed length after recording.
 - The voice files now stop with an error if a line uses Michael or the audio is under 61 seconds. Fix the cause, don't remove the check.
+- Adam speed about 1.06.
+- The five older videos waiting for YouTube (Petrov, Nome, Okene, Tilly, Poon Lim) still have Michael baked in: do NOT upload those files. Re-voice first: python3 voiceN.py, python3 mix.py eN, then the run chain (about 11 min each).
+- Until then the YouTube try each run uses the newest Adam-voiced video (first: candy_yt.mp4, title "He dropped candy to hungry kids from his plane. #shorts").
 
 ## Each run
 1. SERIOUS TONE (Thad, Dec 24): real events told straight and dramatic, not funny. No gag bubbles, dancing or party music. Pick one gripping true story from history (2-4 searches; at least two good sources per claim; drop myths or say "the story goes").
@@ -34,7 +37,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning, Poon Lim / 133 days on a raft (1942)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning, Poon Lim / 133 days on a raft (1942), Gail Halvorsen the Candy Bomber / Berlin airlift (1948)
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -104,3 +107,7 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - e12.js has: raft (bobs with the sea: onR/sitR/stR, optional canvas roof), cargo ship + far ship, torpedo with foam trail, sinking ship, steward deck + tray, supplies, flashlight/spring/hook close-up, fishing line + fish, shark + fin, Navy plane, gulls, storm, fishing boat + 3 fishermen, map with a moving route, medal + hall, flare.
 - Seated heads get cut off by the top label: aim the camera at about y 1.7 and stay 4+ away.
 - 2:30 PM views: TikTok Truce 133, Santa 119, Hudson 120, Wojtek 152, Caesar 94, Pig War 78, Eggnog 94; every TikTok since 3:35 AM 0-4. YouTube: Truce 253, Santa 1,078, Pig War 32, rest 0-2.
+
+## e13 = Candy Bomber (posted 4:29 PM, 19 min after the start)
+- e13.js has: bombed-out city street, roadblock + soldiers, 4-engine cargo planes (mkpl/fly, nose is +x), parachutes with candy (falls), 6 kids with cheer/kd poses, barbed fence, airfield, barracks, office, colonel + general, newspaper, truck, crate, sacks.
+- 4:27 PM: YouTube still capped (tried candy_yt). Views: TikTok Truce 170 (13 likes), Wojtek 155, Santa 138, Hudson 127, Eggnog 107, Caesar 103, Pig War 80; posts since 3:35 AM 0-7, but likes + comments are starting. YouTube: Truce 302, Santa 1,078, Pig War 35, rest 0-2.
