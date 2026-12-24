@@ -59,7 +59,8 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - Studio said "Daily upload limit reached. Verify, or wait 24 hours." Only Thad can verify. Do NOT try to get around it (no API, no other account).
 - OWED TO YOUTUBE, oldest first: petrov_yt.mp4 (title "The computer said 5 nuclear missiles were coming. He said no. #shorts"; already on TikTok 7722832671914691871);
   nome_yt.mp4 (title "The only way to save this town was dogs. #shorts"; already on TikTok 7722862576085781791). Tried 8:29 AM: still capped;
-  okene_yt.mp4 (title "Trapped at the bottom of the ocean for 60 hours. #shorts"; already on TikTok 7722893345571261727). Tried 10:12 AM: still capped.
+  okene_yt.mp4 (title "Trapped at the bottom of the ocean for 60 hours. #shorts"; already on TikTok 7722893345571261727). Tried 10:12 AM: still capped;
+  tilly_yt.mp4 (title "A 10 year old saved 100 people because she paid attention in class. #shorts"; already on TikTok 7722919973223501087). Tried 12:10 PM: still capped.
 - Each run: try YouTube ONCE with the oldest owed video. If it goes through, post only that one and add the new video to this list. If it says limit, close the window, post the new one to TikTok only, add it here.
 - The tail of the list goes out on later days, spaced apart; say so in the 8:10 PM wrap-up.
 
@@ -82,11 +83,11 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - e10.js has: sea with animated waves, breaking wave, rain, tugboat (upright and upside down), sea floor, bubbles, flooded cabin with see-through water, flooded hallway, divers with helmets and lamps, close-up hands, pressure chamber, deck, reef with fish, scuba suit + mask.
 - eng/common also own `buzz` and `swoop` hair. Underwater shots need key light about 2.3 or faces go too dark.
 
-## VIDEO 8 IS ALREADY MADE (Dec 24, 11:12 AM): the 12:10 PM run only needs to post it
+## VIDEO 8 = Tilly Smith, POSTED to TikTok Dec 24 12:14 PM (7722919973223501087). YouTube owed.
 - Files: "Rook Retells - The Girl Who Saved the Beach.mp4" (send to Thad), tilly_yt.mp4 (upload copy). 1:16, checked frame by frame.
 - TikTok caption: A 10 year old saved a whole beach because she paid attention in class. Thailand, 2004, true story. Stay with family or warn everyone, A or B? #truestory #history #tsunami #geography #storytime
 - YouTube title: A 10 year old saved 100 people because she paid attention in class. #shorts (add to OWED list if still capped)
-- Then Machine (rt26), repo ep27, and use the spare time to pre-build video 9 for the 2:10 PM run.
+- 12:15 PM views: TikToks since 3:35 AM still 0-3. YouTube: Truce 221, Santa 1,073, Pig War 31, others 0-2.
 - Thad, 10:56 AM: "Keep every 2 hours" (asked about pace, he chose this). Do not ask him again about pace today; just report views.
 - e11.js has: beach with foam shoreline, palms, umbrellas, hotel with balcony, classroom + chalkboard, big incoming wave, candles, family, guard, tourists.
 - The shirt YouTube channel (@membersofnothing) was terminated by YouTube on Dec 24. If Rook's Studio ever shows a warning, stop YouTube uploads and tell Thad right away.
