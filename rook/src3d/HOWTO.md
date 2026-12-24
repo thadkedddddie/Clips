@@ -28,7 +28,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013)
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -58,7 +58,8 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 ## YouTube upload limit (hit Dec 24, 6:33 AM on the Rook channel)
 - Studio said "Daily upload limit reached. Verify, or wait 24 hours." Only Thad can verify. Do NOT try to get around it (no API, no other account).
 - OWED TO YOUTUBE, oldest first: petrov_yt.mp4 (title "The computer said 5 nuclear missiles were coming. He said no. #shorts"; already on TikTok 7722832671914691871);
-  nome_yt.mp4 (title "The only way to save this town was dogs. #shorts"; already on TikTok 7722862576085781791). Tried 8:29 AM: still capped.
+  nome_yt.mp4 (title "The only way to save this town was dogs. #shorts"; already on TikTok 7722862576085781791). Tried 8:29 AM: still capped;
+  okene_yt.mp4 (title "Trapped at the bottom of the ocean for 60 hours. #shorts"; already on TikTok 7722893345571261727). Tried 10:12 AM: still capped.
 - Each run: try YouTube ONCE with the oldest owed video. If it goes through, post only that one and add the new video to this list. If it says limit, close the window, post the new one to TikTok only, add it here.
 - The tail of the list goes out on later days, spaced apart; say so in the 8:10 PM wrap-up.
 
@@ -71,3 +72,12 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - e9.js has: sled dogs (mkdog/dpose/team: run cycle, lead dog + 6, sled, driver), parkas with fur hoods and mittens, fog (fog()), wind-blown snow (wnd), snowfield + sea ice that scroll, cracked ice, snow town, sick room, Alaska map with moving route, bronze statue, park.
 - Name clash: eng.js already owns W, H, V, C, D, S. Do not reuse them.
 - Views, 8:32 AM: every TikTok since 3:35 AM has 0-3 views (Wojtek at 2:32 AM got 151); every YouTube Short since Caesar has 0. Told Thad; the 10:10 AM run must follow up on this first.
+
+## Halfway check, Dec 24 10:12 AM
+- TikTok: the 8 posts before 3 AM got 74-151 views each. The 7 posts from 3:35 AM to 9:40 AM got 0-3 each, including the old flat-style plane-fall one, so it is not the 3D style. No warning or removal showed on any post.
+- YouTube: last good one is Christmas Truce (178). Shorts since Caesar have 0-1. Channel upload cap still on.
+- Asked Thad twice (8:32 and 10:35 AM) to slow to 2-3 a day. If he has replied, do what he said first.
+
+## e10 = Okene
+- e10.js has: sea with animated waves, breaking wave, rain, tugboat (upright and upside down), sea floor, bubbles, flooded cabin with see-through water, flooded hallway, divers with helmets and lamps, close-up hands, pressure chamber, deck, reef with fish, scuba suit + mask.
+- eng/common also own `buzz` and `swoop` hair. Underwater shots need key light about 2.3 or faces go too dark.

@@ -372,6 +372,30 @@ if e=='e9':
     F(shim(),'found',.1,.35);F(pat(2),'rest',2.4,.45);F(pat(2.4),'nome',0,.4)
     for x,f in((.5,430),(.8,500),(1.9,410),(2.2,540)):F(bark(f),'nome',x,.13)
     F(shim(),'saved',0,.25);F(bark(380),'end',1.9,.12);F(gust(6),'vote1',0,.35)
+if e=='e10':
+    und=lambda d:flt(nz(d),'low',170)*1.5*(.7+.3*np.sin(2*np.pi*.23*tt(d)))*np.minimum(1,np.minimum(tt(d)/.3,(d-tt(d))/.4))
+    sea=lambda d:flt(nz(d),'band',[120,1400])*(.6+.4*np.sin(2*np.pi*.35*tt(d)))*np.minimum(1,np.minimum(tt(d)/.3,(d-tt(d))/.4))
+    def drip():
+        y=tt(.14);return np.sin(2*np.pi*(900*y+2600*y*y))*np.exp(-y*30)
+    def blub():
+        y=tt(.12);return np.sin(2*np.pi*(260*y+1500*y*y))*np.exp(-y*16)*np.minimum(1,y/.01)
+    clang=lambda:sum(np.sin(2*np.pi*f*tt(.7))*np.exp(-tt(.7)*k) for f,k in((410,9),(633,11),(1007,15),(1490,22)))*.4
+    creak=lambda d:np.tanh(3*np.sin(2*np.pi*(70*tt(d)+9*np.sin(2*np.pi*1.3*tt(d)))))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.6))
+    def some(w,k,a,z,step,g):
+        x=a;i=0
+        while x<z:F(w(),k,x,g);x+=step*(.6+.8*rnd01(i));i+=1
+    rnd01=lambda i:(np.sin(i*12.9898+4.1)*43758.5453)%1
+    doc(0,st('set1',-.1),[Am,F_m],92,1.15,.5,1);doc(st('set1'),st('wave',-.1),[F_m,Cm_],84,1,.25,1.1);doc(st('wave'),st('sink',-.3),[Am,Dm],124,1.2,1.1,.3);doc(st('sink'),st('pocket',-.1),[Am],66,1.05,.1,.8);doc(st('pocket'),st('air',-.1),[Dm,Am],108,1.1,.8,.5);doc(st('air'),st('dark',.9),[Am,F_m],72,1,.1,1.1);doc(st('wait'),st('divers',-.1),[Am],60,.9,0,.6,1);doc(st('divers'),st('hand',-.1),[Dm,Am],100,1.1,.6,.6);doc(st('hand'),st('alive',-.45),[Am,Am],122,1.2,1.0,.3);doc(st('alive',-.2),st('crew',-.1),[F_m,Cm_,Gm_,Cm_],80,1.35,.25,1.4);doc(st('crew'),st('end',-.1),[Am,F_m],60,1.1,0,1.2);doc(st('end'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],84,1.4,.35,1.4);doc(st('vote1'),T['dur'],[Am,F_m],96,1,.7,.7)
+    for k in('hook2','set1','pocket','air','live','dark','divers','deco','crew','end','vote1','follow'):F(who(),k,-.18,.2)
+    F(und(5),'hook1',0,.7);some(drip,'hook1',.3,2,.5,.12);some(blub,'hook1',2.1,4.6,.16,.14);F(sea(3),'set1',0,.45);F(sea(6),'set1',1.6,.15)
+    F(sea(3.6),'wave',0,1.2);F(riser(1.6),'wave',.2,.5);F(boom(),'wave',1.75,1.7);F(flt(nz(1.8),'band',[150,3000])*np.exp(-tt(1.8)*1.8),'wave',1.75,1.4);F(creak(2),'wave',1.9,.12)
+    F(und(4.4),'sink',-.3,1);some(blub,'sink',-.2,3,.11,.15);F(boom(),'sink',1.75,1.0);F(creak(1.6),'sink',1.9,.1)
+    F(und(2.9),'pocket',0,.9);some(blub,'pocket',0,2.6,.15,.15);F(flt(nz(.8),'band',[400,4000])*np.exp(-tt(.8)*5),'pocket',2.85,1.0)
+    for k,d in(('air',3),('live',5),('dark',4),('wait',4),('divers',1.5),('alive',2),('vote1',9)):F(und(d),k,0,.55);some(drip,k,.2,d-.4,.8,.11)
+    F(thud(),'dark',1.35,.6)
+    for x in(-.35,0,.42,.84,1.2,1.8,2.4):F(clang(),'divers',x,.2 if x<1.3 else .1)
+    F(und(4),'divers',1.4,.8);some(blub,'divers',1.5,5,.18,.13);F(und(6),'hand',0,.8);some(blub,'hand',0,5,.2,.12);F(riser(1.7),'hand',2.5,.45);F(boom(),'hand',4.3,1.4)
+    F(shim(),'alive',-.1,.35);F(hum(5,60),'deco',0,.06);F(sea(3.4),'crew',0,.35);F(sea(2.6),'end',0,.35);F(und(3),'end',2.65,.5);some(blub,'end',2.7,5,.2,.13);F(shim(),'end',2.7,.25)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)
