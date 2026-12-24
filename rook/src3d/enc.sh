@@ -1,0 +1,2 @@
+D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"); B=$(python3 -c "print(int(3.55e6*8/$D/1000-52))"); L=$3
+ffmpeg -y -loglevel error -i "$1" -c:v libx265 -preset fast -b:v ${B}k -x265-params "pass=1:stats=$L.log:log-level=error" -an -f null - && ffmpeg -y -loglevel error -i "$1" -c:v libx265 -preset fast -b:v ${B}k -x265-params "pass=2:stats=$L.log:log-level=error" -tag:v hvc1 -pix_fmt yuv420p -c:a aac -b:a 48k -movflags +faststart "$2"

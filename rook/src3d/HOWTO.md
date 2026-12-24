@@ -1,0 +1,31 @@
+# Rook Retells, 24-hour run (3D party style)
+
+Thad asked on Dec 23, 2026: "over the next 24 hours every two hours research a vid to make in that style and post it on the acc".
+Account = Rook Retells (YouTube UCxur9RqiIYIwp8-NgN1JUbg, TikTok @rook.retells). NOT Instagram. NOT Your Stories. Free only: no vidIQ credits.
+Stop: last run is Dec 24, 8 PM ET. Nothing new after 10 PM ET Dec 24.
+
+## Each run
+1. Pick one true, weird, funny story from history (2-4 searches; at least two good sources per claim; drop myths or say "the story goes").
+   Party-comedy energy, clear twist. No gore, no hard drugs, no real modern person made to look bad, no invented quotes for real people.
+   Mix eras and places. Skip anything in DONE below or already on either channel.
+2. Script about 165-185 spoken words, 66-75 seconds (never under 61). Hook in the first 3 seconds, "you" as the character,
+   a % meter, twist, then vote1 / voteA / voteB, then "Follow for daily history stories."
+3. New files: add the lines to EP in voice.py (run only that episode), write eN.js (cast, sets, shots, METER, BUB, VOTE, WHO) using e1/e2/e3.js as the pattern,
+   add an `if e=='eN'` sound block to mix.py (public-domain tunes or synth only).
+4. `bash sheet.sh eN` and LOOK at sheet.jpg. Fix covered faces, cropped people, empty frames. Bubbles go above heads.
+5. `nohup setsid bash go.sh eN &` (12-15 min), `python3 mix.py eN`, `bash fin.sh eN "Name.mp4"`, look at check.jpg.
+6. `bash enc.sh "Name.mp4" name_yt.mp4 eNx` = 1080p copy under 3.7 MB for Chrome's upload limit.
+7. Post once each, public, about 2 hours after the last one:
+   - YouTube: after 3 AM ET use Composio (workbench, YOUTUBE_MULTIPART_UPLOAD_VIDEO, account youtube_affray-parado, category 27) with the full-size file staged through vidiq_video_upload.
+     If the daily limit is hit, use YouTube Studio in Chrome: not made for kids, public.
+   - TikTok: TikTok Studio in Chrome, everyone, comments on, AI-generated label ON, content check ON, wait for "No issues found".
+   - Title ends in "(True Story) #shorts". Caption has the A/B question and "Follow for daily history stories!"
+   Check the channel first so nothing is ever posted twice. If a check finds a problem, fix it or skip the post and say so.
+8. Add it to The Machine (artifact e885c92b-0ab9-4034-927f-9194c3a66280): LATEST[1], VIDS yt1/tt1 + STATS, a VNAME line.
+9. Add the topic to DONE, push source + video to clips repo branch rook-retells.
+10. If the Chromebook is unreachable: retry for ~6 min, still do YouTube, keep the TikTok copy, and post it later (spaced out) when Chrome is back.
+Close the Chrome tab when done. Finish with a 2-line message: story, links, anything Thad has to fix.
+
+## DONE (never repeat)
+Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party
