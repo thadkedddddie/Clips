@@ -37,7 +37,7 @@ Close the Chrome tab when done. Finish with a 2-line message: story, links, anyt
 
 ## DONE (never repeat)
 Titanic, Pompeii, Apollo 13, Hannibal, Chilean miners, Shackleton, Emu War, Chernobyl, Hindenburg, Johnstown Flood, Thai cave, Hudson landing,
-Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning, Poon Lim / 133 days on a raft (1942), Gail Halvorsen the Candy Bomber / Berlin airlift (1948), Apollo 8 / Christmas Eve at the Moon (1968)
+Mutiny on the Bounty, Kentucky Meat Shower, Dog Saint (Guinefort), 1904 Marathon, Juliane Koepcke, Eggnog Riot, Santa wrong number (NORAD), Christmas Truce, Donner Party, Pig War (1859), Caesar and the pirates, Wojtek the soldier bear, 6 days alone on Everest (Dawa Sherpa, 2026), Louvre heist (2025), Artemis 2 (2026), Halifax explosion / Vince Coleman (1917), Stanislav Petrov / 1983 nuclear false alarm, 1925 serum run to Nome (Balto + Togo), Harrison Okene / 60 hours in a sunken tugboat (2013), Tilly Smith / 2004 tsunami beach warning, Poon Lim / 133 days on a raft (1942), Gail Halvorsen the Candy Bomber / Berlin airlift (1948), Apollo 8 / Christmas Eve at the Moon (1968), Washington crossing the Delaware / Trenton (1776)
 
 ## Extra set, Dec 24 (separate chat)
 - Modern sets + cast (party house, front door, street, kitchen, cops, DJ) are in lib2.js. Use build2.sh (as build.sh), voice6.py + eps.py, mix2.py (edm() party beat, doc() serious score), overlay2.js (METER.txt = text labels instead of %).
@@ -117,3 +117,10 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - `flat` hair is the good short 60s haircut (no bald spot).
 - The 1904 Marathon TikTok went out by itself at 5:35 PM. YouTube still capped at 6:28 PM (tried moon_yt).
 - 6:29 PM views: TikTok Truce 227 (21 likes), Santa 158, Wojtek 156, Hudson 129, Eggnog 110, Caesar 104, Pig War 82; posts since 3:35 AM 0-7. YouTube: Truce 344, Santa 1,078, Ferrari 532, Pig War 36, rest about the same.
+
+## VIDEO 12 of 12 = Christmas Night Gamble (Washington, 1776). THE 24-HOUR RUN IS FINISHED. Do not start more runs from it.
+- Posted Dec 24 8:30 PM: TikTok 7723047822743883039, YouTube 0a83enCW8Lo.
+- The YouTube limit had lifted by 8:33 PM, so Christmas Eve at the Moon went up too: H0B26MAscV0.
+- STILL OWED TO YOUTUBE: candy_yt.mp4 (Adam voice, ready). petrov, nome, okene, tilly, raft: Michael voice baked in, re-voice with Adam before uploading. Space them out, one or two a day.
+- Final views 8:16 PM: TikTok Truce 246, Santa 165, Wojtek 156, Hudson 129, Eggnog 110, Caesar 104, Pig War 82, everything after 3:35 AM 0-7. YouTube Santa 1,078, Truce 372, Pig War 45, rest 0-3.
+- e15.js has: tricorn hats, wigs, Continental and Hessian uniforms, muskets, Durham boats + oars, river with ice floes, tent camp, campfire, snowy road, colonial town, card table room, cannons with smoke.

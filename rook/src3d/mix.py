@@ -453,6 +453,21 @@ if e=='e14':
     F(qb(),'wait',2.6,.12);F(stat(.35),'wait',2.8,.25);F(shim(),'rise',2.6,.3);F(shim(),'rise',4.2,.4)
     for x in(.1,2.2):F(qb(),'sil',x,.13);F(stat(.9),'sil',x+.9,.22)
     F(qb(2475),'santa',0,.12);F(stat(.3),'santa',.2,.2);F(shim(),'santa',3.6,.4)
+if e=='e15':
+    wind=lambda d,lo=200,hi=1100:flt(nz(d),'band',[lo,hi])*(.55+.45*np.sin(2*np.pi*.35*tt(d)))*np.minimum(1,np.minimum(tt(d)/.4,(d-tt(d))/.5))
+    wat=lambda d:flt(nz(d),'band',[150,1500])*(.5+.5*np.sin(2*np.pi*.42*tt(d)))**1.5*np.minimum(1,np.minimum(tt(d)/.3,(d-tt(d))/.4))
+    def drum(f=95):
+        y=tt(.35);return (np.sin(2*np.pi*(f*y-60*y*y))*np.exp(-y*13)+.35*flt(nz(.35),'band',[900,5000])*np.exp(-y*30))
+    def crn(d=.35):
+        return flt(nz(d),'band',[600,3500])*np.exp(-tt(d)*14)
+    doc(0,st('set1',-.1),[Am,F_m],92,1.25,.6,1.1);doc(st('set1'),st('plan',-.1),[Am,Dm],66,1.05,.05,1.0);doc(st('plan'),st('cross',-.1),[F_m,Am],88,1.1,.5,.8);doc(st('cross'),st('go',-.1),[Am,Dm],104,1.2,.9,.6);doc(st('go'),st('note',-.1),[F_m,Am],84,1.1,.5,.9);doc(st('note'),st('att',-.1),[Dm,Am],70,1.0,.2,.8);doc(st('att'),st('win',-.1),[Am,F_m],124,1.3,1.2,.7);doc(st('win'),st('myth',-.1),[F_m,Cm_,Gm_],96,1.3,.6,1.3);doc(st('myth'),st('end',-.1),[Am,F_m],84,1.05,.4,.8);doc(st('end'),st('vote1',-.1),[F_m,Cm_,Gm_,Cm_],84,1.4,.35,1.6);doc(st('vote1'),T['dur'],[Am,F_m],100,1,.8,.7)
+    for k in('hook1','set1','quit','plan','word','cross','late','go','march','note','att','win','myth','end','vote1','follow'):F(who(),k,-.18,.18)
+    for k,x,d,g in(('hook1',0,5.6,.4),('set1',0,5,.3),('cross',0,6,.5),('late',0,5,.45),('go',0,3,.35),('march',0,5,.45),('att',0,5,.3),('myth',3.7,1.6,.5),('vote1',0,7,.22)):F(wind(d),k,x,g)
+    for k,d in(('hook1',5.6),('cross',5.8),('late',4.6)):F(wat(d),k,0,.35)
+    for x in(2.6,3.3,4.0):F(crn(),'cross',x,.5)
+    for i in range(9):F(crn(.2),'march',.1+i*.43,.3)
+    for i in range(12):F(drum(110 if i%4 else 80),'att',i*.24,.7)
+    F(boom(),'att',2.2,1.5);F(boom(),'att',2.95,1.5);F(shim(),'win',2.9,.3);F(boom(),'myth',3.0,.8);F(shim(),'end',.2,.3)
 for k in('voteA','voteB'):F(pop(520 if k=='voteA' else 680),k,.05,.55)
 F(shim(),'follow',.0,.25);add(fx,bells(1.8),st('follow'),.12)
 ev=np.abs(vo);ev=sosfilt(butter(1,5,fs=S,output='sos'),ev);duck=1-.55*np.clip(ev*8,0,1)
