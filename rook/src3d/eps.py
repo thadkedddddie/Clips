@@ -1,4 +1,4 @@
-R=("am_adam",1.07);M=("bm_george",1.14);GM=("af_sarah",.98,.98);CO=("am_onyx",1.05);BR=("am_fenrir",1.12);DA=("am_eric",1.08);SA=("am_onyx",.95);SB=("bm_george",1.05)
+M5=("bm_george",1.2);R=("am_adam",1.07);M=("bm_george",1.14);GM=("af_sarah",.98,.98);CO=("am_onyx",1.05);BR=("am_fenrir",1.12);DA=("am_eric",1.08);SA=("am_onyx",.95);SB=("bm_george",1.05)
 V=lambda a,b,c:[("vote1",a[0],a[1],.12),("voteA",a[0],b,.1),("voteB",a[0],c,.3)]
 EP={
 'e101':[
@@ -98,4 +98,24 @@ EP={
 ("steve",M,"Steve.",.15),("d3",DA,"That's Steve!",.4),
 ("end",M,"My name's not Steve. But I've been over there every Sunday since.",.35)]
 +V((M,"And now I'm the godfather of his kid. So do I,"),"A, tell him the truth.","Or B, be Steve forever. Comment A or B.")+[("follow",M,"Follow for more party stories.",1.0)],
+
+'p5':[
+("hook1",M5,"My grandma just stole a cop car",.03),("hook2",M5,"from my New Year's party.",.35),
+("set1",M5,"It's 11:40. There's a hundred people in my house. And the cops show up, because we're too loud.",.18),
+("cop1",CO,"Party's over. Everybody out.",.25),
+("walk",M5,"Then Grandma walks up, with a plate of cookies.",.12),("g1",GM,"Officer, you look cold.",.25),
+("cook",M5,"So he takes one cookie. Then he takes nine.",.2),
+("keys",M5,"And while he's chewing, she takes his keys.",.45),
+("don",M5,"We hear a siren. We look outside. And she's doing donuts on my lawn.",.25),
+("cop2",CO,"That's my car!",.12),("g2",GM,"Not anymore!",.35),
+("loud",M5,"Then she finds the loudspeaker.",.15),("g3",GM,"Attention, neighbors. Party at my grandson's house. Bring snacks.",.25),
+("conga",M5,"Now the whole street's coming. In pajamas. There's a conga line behind a cop car.",.25),
+("radio",M5,"Then his boss calls.",.12),("boss",DA,"Unit 12, where's your vehicle?",.25),("cop3",CO,"It's, uh... out on patrol.",.4),
+("ten",M5,"Ten seconds to midnight, and she's driving straight at my front door.",.2),
+("count",M5,"Four! Three! Two!",.45),
+("stop",M5,"She stops one inch from my nose.",.3),("g4",GM,"Happy New Year, sweetie.",.3),
+("trunk",M5,"And she pops the trunk. It's full of fireworks.",.8),
+("cry",M5,"The whole sky lights up. And I look at the cop, and he's crying.",.15),("cop4",CO,"Best shift I ever had.",.4),
+("twist",M5,"So he's not even mad. There's just one problem.",.15),("g5",GM,"I need the car for bingo.",.4)]
++V((M5,"So do I,"),"A, get his keys back.","Or B, go to bingo. Comment A or B.")+[("follow",M5,"Follow for more party stories.",1.0)],
 }

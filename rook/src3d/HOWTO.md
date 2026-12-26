@@ -124,3 +124,8 @@ check both content lists for new scheduled posts each run, and keep at least 45 
 - STILL OWED TO YOUTUBE: candy_yt.mp4 (Adam voice, ready). petrov, nome, okene, tilly, raft: Michael voice baked in, re-voice with Adam before uploading. Space them out, one or two a day.
 - Final views 8:16 PM: TikTok Truce 246, Santa 165, Wojtek 156, Hudson 129, Eggnog 110, Caesar 104, Pig War 82, everything after 3:35 AM 0-7. YouTube Santa 1,078, Truce 372, Pig War 45, rest 0-3.
 - e15.js has: tricorn hats, wigs, Continental and Hessian uniforms, muskets, Durham boats + oars, river with ice floes, tent camp, campfire, snowy road, colonial town, card table room, cannons with smoke.
+
+## p5 = My Grandma STOLE A Cop Car (Your Stories, Dec 25)
+- George voice (bm_george 1.2), 1:16. Run: python3 voice6.py p5, bash build2.sh p5, python3 mix2.py p5, bash sheet2.sh p5, bash go.sh p5 (8 min), bash fin.sh p5 "Name.mp4".
+- p5.js has: grandma with party hat, ride() = someone sticking out of the cop car roof, donuts with smoke + tire marks, pajama neighbors, conga line, walkie-talkie, police mic, fireworks (fire()), crate of rockets, bingo card, cop tears. mix2.py p5 has siren, engine, skid, rocket sounds.
+- 9:16 is narrow: at camera distance 6 only x -1.6 to 1.6 shows. Angle cars about 55 degrees (ry -.95) instead of side-on.

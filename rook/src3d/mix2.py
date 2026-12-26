@@ -259,6 +259,29 @@ if e=='p3':
     for i in range(3):F(flt(np.tanh(2*np.sin(2*np.pi*120*tt(.3))),'low',900)*(1+np.sign(np.sin(2*np.pi*28*tt(.3)))),'ring',.05+i*.42,.35)
     F(boom(),'text',2.0,1.0);F(bad(),'text',2.05,.4);F(boom(),'car',.6,.7);F(flt(np.tanh(3*np.sin(2*np.pi*370*tt(.4))),'low',2500),'car',1.0,.25);F(rolls(2),'panic',3.3,.2);F(crowd(1.6),'surp',0,.6);F(boom(),'surp',0,1.1);F(clap(1.4),'surp',.2,.4)
     F(thud(),'dad0',.3,.7);F(shim(),'cal',1.2,.4);F(boom(),'cal',1.4,.5);F(crowd(4),'in',0,.4);F(alarm(1.4),'in',4.1,.4);F(scr(),'in',3.9,.6);F(scr(),'d2',1.15,.4);F(crowd(1.2),'d3',0,.45);F(trom(),'end',1.0,.14)
+if e=='p5':
+    pv=[Am,F_m,Cm_,Gm_];pm=[76,0,81,0,79,0,76,0,0,74,76,0,72,0,0,0,77,0,81,0,79,0,76,0,0,74,72,0,74,0,0,0]
+    edm(0,st('set1',-.05),pv,138,pm,1.15);edm(st('set1'),st('set1',3.3),pv,128,pm,.95);play(st('set1',3.4),st('keys',-.05),DECK,112,'sneak',.95,-3);play(st('keys'),st('don',-.1),DECK,96,'sneak',.9,-5)
+    edm(st('don',1.5),st('radio',-.05),pv,140,pm,1.05);play(st('radio'),st('ten',-.1),DECK,104,'sneak',.95,-3);doc(st('ten'),st('stop',-.05),[Am,F_m],168,1.1,1.1,0,1)
+    play(st('g4'),st('trunk',2.1),SIL,110,'soft',1.5);edm(st('trunk',2.3),st('cry',1.5),pv,138,pm,1.3);play(st('cry',1.6),st('twist',-.1),SIL,96,'choir',1.5);play(st('twist'),st('vote1',-.1),DECK,116,'sneak',.95,-3);edm(st('vote1',-.1),T['dur'],pv,132,pm,.85)
+    def eng(d,a=70,z=150):x=tt(d);return flt(np.tanh(4*np.sin(2*np.pi*np.cumsum(np.linspace(a,z,len(x)))/S)),'low',1300)*np.minimum(1,np.minimum(x/.1,(d-x)/.2))
+    def siren(d):x=tt(d);f=900+380*np.sin(2*np.pi*1.3*x);return np.tanh(1.6*np.sin(2*np.pi*np.cumsum(f)/S))*np.minimum(1,np.minimum(x/.05,(d-x)/.3))
+    def skid(d):x=tt(d);f=1250+260*np.sin(2*np.pi*3.1*x)-200*x/d;return (flt(nz(d),'band',[1100,2600])*.7+.5*np.sin(2*np.pi*np.cumsum(f)/S))*np.minimum(1,np.minimum(x/.04,(d-x)/.2))
+    def rocket(d=.7):x=tt(d);return np.sin(2*np.pi*(700*x+900*x*x))*np.sin(np.pi*x/d)*.5
+    for k in('hook2','set1','walk','cook','keys','don','loud','conga','radio','ten','stop','trunk','cry','twist','vote1','follow'):F(who(),k,-.18,.24)
+    F(siren(3.7),'hook1',-.03,.22);F(eng(2.2),'hook1',0,.4);F(skid(.8),'hook1',.05,.35);F(boom(),'hook2',.7,.7);F(crowd(3.2),'set1',0,.32);F(scr(),'set1',3.25,.7);F(siren(1.4),'set1',3.5,.2);F(boom(),'cop1',.0,.5)
+    F(ding(),'g1',.1,.2)
+    for i in range(10):F(snip(),'cook',1.15+i*.13,.35)
+    F(ding(),'keys',1.2,.45);F(ding(),'keys',1.45,.3);F(shim(),'keys',1.2,.25);F(siren(4.2),'don',.1,.2);F(eng(2.7,90,170),'don',1.55,.4);F(skid(2.6),'don',1.6,.4);F(boom(),'cop2',.1,.6);F(skid(.7),'g2',0,.3);F(crowd(.9),'g2',.1,.2)
+    F(pop(600),'loud',.5,.4);F(flt(np.sin(2*np.pi*2300*tt(.35)),'high',900)*np.minimum(1,(.35-tt(.35))/.1),'loud',1.5,.16);F(crowd(1.6),'g3',2.2,.25);F(crowd(4.6),'conga',0,.4);F(clap(2.4),'conga',2.1,.3)
+    F(flt(nz(.3),'band',[900,4000]),'boss',-.08,.35);F(flt(nz(.15),'band',[900,4000]),'boss',1.35,.3);F(bad(),'cop3',.15,.25);F(crowd(1.5),'ten',0,.4);F(eng(3.4,60,190),'ten',1.5,.45);F(siren(3.2),'ten',1.5,.16);F(riser(1.2),'count',.1,.5)
+    for i in range(3):F(boom(),'count',i*.4,.7)
+    F(skid(1.0),'stop',-.05,.8);F(thud(),'stop',.75,1);F(shim(),'g4',.1,.25);F(thud(),'trunk',.35,1);F(pop(420),'trunk',.45,.4)
+    for i in range(3):F(rocket(),'trunk',1.75+i*.12,.3)
+    for i in range(9):
+        F(boom(),'trunk',2.35+i*.52,1.0-.05*i)
+        for j in range(5):F(flt(nz(.05),'high',2500)*np.exp(-tt(.05)*80),'trunk',2.6+i*.52+j*.05,.4)
+    F(crowd(3),'trunk',2.4,.45);F(shim(),'cop4',.05,.2);F(bad(),'twist',1.2,.2);F(ding(),'g5',.8,.4)
 if e=='e101':
     A=[Dm,Bb,F_m,Cm_]
     doc(0,st('set1',-.1),[Dm,Bb],84,1.15,.8,1);doc(st('set1'),st('oxy',-.1),A,80,1,.5,1);doc(st('oxy'),st('fall',2.4),[Dm,Bb],72,1,.35,.8);doc(st('fall',2.45),st('aval',-.1),[Dm],60,1,0,.8);doc(st('aval'),st('climb',-.05),[Dm,Bb],120,1.3,1.2,0,1);doc(st('climb'),st('fam',-.1),[Bb,Cm_,Dm,F_m],88,1.15,.9,1);doc(st('fam'),st('found',-.1),[Dm,Am7],60,1,0,1);doc(st('found'),st('hat',-.1),[Bb,F_m,Cm_,Dm],92,1.2,.9,1);doc(st('hat'),st('vote1',-.1),[F_m,Cm_,Bb,F_m],72,1.25,.3,1.2);doc(st('vote1'),T['dur'],[Dm,Bb],84,1,.6,1)
